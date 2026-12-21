@@ -1,0 +1,2330 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="KlipKu: tempel link YouTube, langsung jadi klip pendek tanpa mengunduh video penuh ke HP. Judul, caption, hashtag, dan subtitle tiap klip terisi otomatis, siap unduh untuk YouTube Shorts, TikTok, dan Instagram Reels. Bisa juga upload file dan memotongnya di browser.">
+<meta property="og:title" content="KlipKu — Clip Video Otomatis dengan Subtitle dan Caption">
+<meta property="og:description" content="Tempel link YouTube atau upload video, KlipKu mencari momen terbaiknya, memberi subtitle, judul, dan caption di tiap klip. Siap unduh untuk Shorts, TikTok, dan Reels.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F5B301'/%3E%3Cpath d='M26 18v28l22-14z' fill='%23141416'/%3E%3C/svg%3E">
+<title>KlipKu — Clip Video Otomatis, Subtitle, Judul &amp; Caption</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#101012; --panel:#17181b; --panel2:#1e1f23; --line:#2b2c31;
+  --text:#f4f2ec; --muted:#b8b5ac; --faint:#8a877e;
+  --accent:#f5b301; --accent-ink:#171400; --danger:#ff7a6b; --ok:#7fd08a;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:16px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+a{color:var(--accent)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.mono{font-family:"IBM Plex Mono",monospace}
+
+/* Header */
+header{position:sticky;top:0;z-index:40;background:rgba(16,16,18,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.bar{display:flex;align-items:center;gap:16px;min-height:56px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.3rem;letter-spacing:-.02em;color:var(--text);text-decoration:none}
+.brand .mark{width:34px;height:34px;border-radius:9px;background:var(--accent);display:grid;place-items:center;flex:none}
+.brand small{display:none}
+nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem;padding:10px 12px;border-radius:10px}
+nav a:hover{color:var(--text);background:var(--panel2)}
+nav a.cta{background:var(--accent);color:var(--accent-ink)}
+@media(max-width:640px){nav{display:none}}
+
+/* Hero */
+.hero{padding:30px 0 2px;text-align:center}
+.hero h1{font-size:clamp(1.75rem,4.6vw,2.7rem);line-height:1.15;letter-spacing:-.025em;margin:0 auto 10px;max-width:22ch;font-weight:800}
+.hero h1 .hl{color:var(--accent)}
+.hero p{color:var(--muted);max-width:52ch;margin:0 auto;font-size:1rem}
+.steps{display:none;gap:10px;flex-wrap:wrap;margin:0 0 8px;padding:0;list-style:none}
+.steps li{display:flex;align-items:center;gap:9px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 16px 8px 8px;font-weight:600;font-size:.92rem}
+.steps b{width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:.9rem;flex:none}
+
+/* Studio layout */
+.studio{max-width:720px;margin:0 auto;padding:20px 0 6px}
+
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}
+.panel h2{font-size:1.05rem;margin:0 0 4px;letter-spacing:-.01em}
+.panel .sub{color:var(--muted);font-size:.9rem;margin:0 0 16px}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:8px}
+.field .hint{color:var(--faint);font-size:.82rem;margin-top:6px}
+input[type=text],textarea,select{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+textarea{resize:vertical;line-height:1.5}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{margin:0;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 16px 9px 13px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);font-weight:600;font-size:.92rem;cursor:pointer}
+.seg input{width:18px;height:18px;margin:0;accent-color:#141416;flex:none;cursor:pointer}
+.seg label:has(input:checked){background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.seg label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+
+.drop{border:1.5px dashed #45464d;border-radius:var(--radius);padding:28px 18px;text-align:center;background:var(--panel2);transition:border-color .15s,background .15s}
+.drop.over{border-color:var(--accent);background:#242118}
+.drop svg{margin-bottom:10px}
+.drop p{margin:0 0 4px;font-weight:700}
+.drop .small{color:var(--muted);font-size:.88rem;font-weight:500;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:11px 18px;font-weight:700;font-size:.95rem;text-decoration:none}
+.btn:hover{border-color:#4a4b52}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{background:#ffc61a}
+.btn.big{width:100%;min-height:56px;font-size:1.05rem;border-radius:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent}
+.fileinfo{display:none;margin-top:14px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.9rem}
+.fileinfo.show{display:block}
+.fileinfo b{display:block;word-break:break-all}
+.fileinfo span{color:var(--muted)}
+
+/* Preview */
+.previewbox{position:relative;background:#000;border-radius:12px;overflow:hidden;aspect-ratio:16/9;display:grid;place-items:center}
+.previewbox video{width:100%;height:100%;object-fit:contain;background:#000}
+.previewbox .empty{color:var(--faint);text-align:center;padding:24px;font-size:.95rem}
+.suboverlay{position:absolute;left:4%;right:4%;bottom:7%;text-align:center;pointer-events:none;display:none}
+.suboverlay span{display:inline-block;font-weight:800;font-size:clamp(1rem,3.4vw,1.5rem);line-height:1.25;padding:4px 12px;border-radius:8px}
+.suboverlay.kuning span{color:#ffe600;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
+.suboverlay.putih span{color:#fff;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
+.suboverlay.kotak span{color:#fff;background:rgba(0,0,0,.78)}
+.timeline{margin-top:14px}
+.timeline canvas{width:100%;height:74px;display:block;background:var(--panel2);border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.timeline .cap{display:flex;justify-content:space-between;color:var(--faint);font-size:.8rem;margin-top:6px}
+.status{display:none;margin-top:14px;border-radius:12px;padding:13px 15px;font-size:.93rem;border:1px solid var(--line);background:var(--panel2)}
+.status.show{display:block}
+.status.err{border-color:#6b322b;color:#ffb4a8}
+.status.ok{border-color:#33553a;color:#b9e4c0}
+.progress{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden;display:none;margin-top:12px}
+.progress.show{display:block}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+
+/* Results */
+.results{padding:26px 0 6px}
+.results-head{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.results-head h2{font-size:1.5rem;margin:0;letter-spacing:-.02em}
+.results-head p{color:var(--muted);margin:4px 0 0;max-width:70ch}
+.results-head .spacer{flex:1}
+.emptybox{border:1px dashed var(--line);border-radius:var(--radius);padding:22px;text-align:center;color:var(--faint);max-width:720px;margin:14px auto 0}
+.emptybox b{color:var(--text);display:block;font-size:1.05rem;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;margin-top:18px}
+@media(max-width:400px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.card.active{border-color:var(--accent)}
+.thumb{position:relative;background:#000;aspect-ratio:16/9}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .badge{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.78);color:#fff;font-weight:700;font-size:.8rem;padding:4px 10px;border-radius:999px}
+.thumb .score{position:absolute;top:10px;right:10px;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:1rem;padding:6px 13px;border-radius:999px}
+.thumb .time{position:absolute;bottom:10px;left:10px;background:rgba(0,0,0,.78);color:#fff;font-size:.8rem;padding:4px 10px;border-radius:8px}
+.cardbody{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1}
+.cardbody label{font-weight:700;font-size:.85rem;display:block;margin-bottom:6px}
+.cardbody textarea{min-height:64px;font-size:.93rem}
+.cardbody input[type=text]{font-size:.95rem}
+.trimrow{display:flex;gap:10px}
+.trimrow>div{flex:1}
+.trimrow input{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.actions .btn{flex:1;padding:11px 10px;font-size:.92rem;white-space:nowrap;min-height:48px}
+.actions .btn.primary{flex:1.3}
+.dl{display:none;text-align:center;background:#1d2b1f;border:1px solid #33553a;color:#b9e4c0;border-radius:12px;padding:12px;font-weight:700;text-decoration:none}
+.dl.show{display:block}
+.card .progress{margin:0}
+
+/* Sections */
+section.block{padding:0}
+section.block h2{font-size:clamp(1.5rem,3.6vw,2.1rem);letter-spacing:-.02em;margin:0 0 10px}
+section.block .lead{color:var(--muted);max-width:68ch;margin:0 0 26px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cols2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:880px}
+@media(max-width:860px){.cols2{grid-template-columns:1fr}}
+@media(max-width:860px){.cols3{grid-template-columns:1fr}}
+.feature{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.feature .num{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-weight:600;font-size:.9rem}
+.feature h3{margin:8px 0 8px;font-size:1.08rem}
+.feature p{color:var(--muted);margin:0;font-size:.95rem}
+.price-card{display:flex;flex-direction:column}
+.price-card.pop{border-color:var(--accent)}
+.price-card .tag{align-self:flex-start;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:.78rem;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.price{font-size:2rem;font-weight:800;letter-spacing:-.02em;margin:4px 0 2px}
+.price small{font-size:.9rem;color:var(--muted);font-weight:600}
+.price-card ul{margin:14px 0 20px;padding:0;list-style:none;color:var(--muted);font-size:.95rem;display:grid;gap:9px}
+.price-card li{display:flex;gap:9px}
+.price-card li svg{flex:none;margin-top:3px}
+.price-card .btn{margin-top:auto;width:100%}
+.paynote{display:none;margin-top:14px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--muted);font-size:.93rem}
+.paynote.show{display:block}
+details{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:6px 20px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:44px}
+details div{color:var(--muted);font-size:.95rem;padding-bottom:16px;max-width:78ch}
+details div p{margin:0 0 10px}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:30px 0 40px;color:var(--faint);font-size:.9rem}
+.foot{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.foot nav{margin-left:auto}
+.toast{visibility:hidden;opacity:0;position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:var(--text);color:#141416;font-weight:700;padding:13px 20px;border-radius:999px;z-index:60;transition:transform .25s;max-width:92vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.toast.show{transform:translate(-50%,0);visibility:visible;opacity:1}
+.ytbox{background:transparent;border:0;padding:0}
+.ytbox>label{font-weight:700;font-size:.88rem;color:var(--muted);display:block;margin-bottom:8px}
+.ytrow{display:flex;gap:8px}
+.ytrow input{flex:1;min-width:0}
+.ytnote{color:var(--faint);font-size:.85rem;margin:12px 0 0;text-align:center}
+.ytnote .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#6b6c72;margin-right:7px;vertical-align:1px}
+.ytnote .dot.ok{background:var(--ok)}
+.ytnote .dot.wait{background:var(--accent)}
+.ytnote b{color:var(--text)}
+.ytcheck{margin:14px 0 0;background:transparent;border:0;padding:4px 2px;align-items:center}
+.ytcheck b{font-size:.9rem;font-weight:600}
+#btnYtClips{width:100%;min-height:58px;font-size:1.08rem;border-radius:14px;margin-top:14px}
+#ytLink{min-height:56px;font-size:1rem;border-radius:14px;background:var(--panel2)}
+#btnUploadMain{width:100%;min-height:52px;margin-top:10px;border-radius:14px}
+#btnYt{width:100%;margin-top:6px;min-height:44px;color:var(--muted);font-size:.9rem}
+.ytbox .field{display:flex;align-items:center;gap:10px;margin:12px 0 0}
+.ytbox .field>label{width:58px;flex:none;margin:0;font-size:.85rem;color:var(--muted)}
+.ytbox .seg{gap:6px}
+.ytbox .seg label{background:var(--panel2);min-height:42px;padding:7px 12px 7px 10px;font-size:.9rem;gap:6px}
+.ytbox .seg input{width:16px;height:16px;accent-color:#141416;flex:none}
+.ytbox .field{margin-bottom:12px}
+.thumb video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.thumb.server{aspect-ratio:auto}
+.thumb.server{height:420px}
+.thumb.server.fmt916{height:min(500px,64vh)}
+.thumb.server.fmt11{height:min(400px,52vh)}
+.thumb.server .time{bottom:54px}
+.hashtags{display:flex;gap:6px;flex-wrap:wrap}
+.hashtags span{background:var(--panel2);border:1px solid var(--line);color:var(--muted);font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:999px}
+.clipmeta{color:var(--faint);font-size:.83rem;margin:0}
+#btnYtCancel{display:none;width:100%;margin-top:8px}
+#btnYtCancel.show{display:inline-flex}
+.source-divider{display:flex;align-items:center;gap:12px;color:var(--faint);font-weight:700;font-size:.85rem;margin:18px 0}
+.source-divider::before,.source-divider::after{content:"";height:1px;background:var(--line);flex:1}
+.serverbox{margin:0;padding:2px 20px;background:var(--panel)}
+.fold{margin-top:14px}
+.fold>summary{font-size:1.05rem;padding:16px 0}
+.bottom-folds{max-width:880px;margin:34px auto 0}
+.upload-fold{max-width:720px;margin:14px auto 0}
+.upload-inner{padding-bottom:6px}
+.preview-wrap{margin-top:22px}
+.preview-wrap h3{margin:0 0 4px;font-size:1rem}
+.preview-wrap .sub{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+@media(max-width:640px){.wrap{padding:0 14px}.hero{padding-top:22px}.panel{padding:16px;border-radius:18px}.ytbox .field>label{width:52px}.ytbox .seg label{padding:7px 11px}.cardbody{padding:14px}.results-head h2{font-size:1.3rem}details{padding:2px 14px}.serverbox{padding:2px 14px}}
+.serverbox summary{font-size:.9rem;padding:10px 0}
+.serverbox .hint{color:var(--faint);font-size:.82rem;margin:8px 0 0}
+.serverrow{display:flex;gap:8px;flex-wrap:wrap}
+.serverrow input{flex:1 1 100%;min-width:0}
+.serverrow .btn{flex:1}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--accent)}
+.reasons{display:flex;gap:6px;flex-wrap:wrap}
+.reasons span{background:#242118;border:1px solid #4a3d14;color:#ffd34d;font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:999px}
+.quote{color:var(--muted);font-size:.9rem;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0}
+.quote b{color:var(--text);display:block;font-size:.8rem;margin-bottom:3px}
+.segments{display:none;max-height:220px;overflow:auto;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:.88rem}
+.segments.show{display:block}
+.segments div{padding:6px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.segments div:last-child{border-bottom:0}
+.segments .mono{color:var(--accent);font-size:.8rem;margin-right:8px}
+.checkrow{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:16px;cursor:pointer}
+.checkrow input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:none}
+.checkrow b{display:block;font-size:.93rem}
+.checkrow span{color:var(--muted);font-size:.86rem}
+.fmtline{color:var(--faint);font-size:.85rem;margin:10px 0 0;text-align:center}
+.fmtline b{color:var(--text)}
+.ytbox .ytcheck{display:flex;flex-direction:row;align-items:center;gap:10px;background:transparent;border:0;padding:6px 2px;margin:14px 0 0;cursor:pointer}
+.ytbox .ytcheck input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--accent)}
+.ytbox .ytcheck span{flex:1;min-width:0}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast,.progress i{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#atas" aria-label="KlipKu, ke atas halaman">
+      <span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="#141416"/></svg></span>
+      <span>KlipKu<small>CLIP VIDEO OTOMATIS</small></span>
+    </a>
+    <nav aria-label="Menu utama">
+      <a href="#studio">Studio Clip</a>
+      <a href="#cara-kerja">Cara Kerja</a>
+      <a href="#harga">Harga</a>
+      <a href="#syarat">Syarat &amp; Privasi</a>
+      <a class="cta" href="#studio">Mulai Clip</a>
+    </nav>
+  </div>
+</header>
+
+<main id="atas" class="wrap">
+
+  <div class="hero">
+    <h1>Tempel link YouTube.<br><span class="hl">Klipnya jadi sendiri.</span></h1>
+    <p>Subtitle, judul, caption, dan hashtag terisi otomatis. Tanpa mengunduh video penuh ke HP.</p>
+    
+  </div>
+
+  <!-- STUDIO -->
+  <div class="studio" id="studio">
+    <div class="panel" aria-labelledby="judul-upload">
+      <div class="ytbox">
+        <label for="ytLink">Link YouTube</label>
+        
+        <div class="ytrow">
+          <input type="text" id="ytLink" placeholder="https://www.youtube.com/watch?v=..." inputmode="url" autocomplete="off">
+        </div>
+      <div class="field">
+        <label>Durasi</label>
+        <div class="seg" role="radiogroup" aria-label="Durasi tiap klip">
+          <label><input type="radio" name="durasi" value="15"><span>15 dtk</span></label>
+          <label><input type="radio" name="durasi" value="30" checked><span>30 dtk</span></label>
+          <label><input type="radio" name="durasi" value="45"><span>45 dtk</span></label>
+          <label><input type="radio" name="durasi" value="60"><span>60 dtk</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Jumlah</label>
+        <div class="seg" role="radiogroup" aria-label="Jumlah klip maksimal">
+          <label><input type="radio" name="jumlah" value="3"><span>3 klip</span></label>
+          <label><input type="radio" name="jumlah" value="5" checked><span>5 klip</span></label>
+          <label><input type="radio" name="jumlah" value="8"><span>8 klip</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Format</label>
+        <div class="seg" role="radiogroup" aria-label="Format hasil klip">
+          <label><input type="radio" name="format" value="9:16" checked><span>9:16</span></label>
+          <label><input type="radio" name="format" value="16:9"><span>16:9</span></label>
+          <label><input type="radio" name="format" value="1:1"><span>1:1</span></label>
+        </div>
+              </div>
+        <label class="checkrow ytcheck" for="ytRights">
+          <input type="checkbox" id="ytRights">
+          <span><b>Video ini milik saya atau saya punya izin memotongnya</b></span>
+        </label>
+        <button class="btn primary" id="btnYtClips" type="button">Buat Klip Langsung</button>
+        <p class="fmtline" id="kuotaLineYt"></p>
+        <button class="btn" id="btnUploadMain" type="button">Upload File Video</button>
+        <button class="btn ghost" id="btnYt" type="button">Ambil video penuh ke alat potong</button>
+        
+        <button class="btn ghost" id="btnYtCancel" type="button">Batalkan</button>
+        <div class="progress" id="ytProgress"><i></i></div>
+        <div class="status" id="ytStatus" role="status" aria-live="polite"></div>
+        <p class="ytnote" id="ytNote" role="status"></p>
+      </div>
+    </div>
+    <details class="upload-fold" id="uploadBox">
+      <summary>Alat potong upload file</summary>
+      <div class="upload-inner">
+
+      <div class="drop" id="drop">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#f5b301" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="#f5b301" stroke="none"/></svg>
+        <p>Pilih video dari perangkat</p>
+        <p class="small">MP4, WebM, atau MOV dari galeri / file perangkat kamu</p>
+        <button class="btn primary" id="btnPilih" type="button">Pilih Video</button>
+        <input type="file" id="fileInput" accept="video/*" hidden>
+      </div>
+      <div class="fileinfo" id="fileInfo" role="status"></div>
+
+      <h3 style="margin:22px 0 4px;font-size:1rem">Pengaturan potong</h3>
+      <p class="sub" style="color:var(--muted);font-size:.88rem">Durasi, jumlah, dan format mengikuti pilihan di atas.</p>
+
+
+
+
+      <div class="field">
+        <label>Posisi crop vertikal / kotak</label>
+        <div class="seg" role="radiogroup" aria-label="Posisi crop">
+          <label><input type="radio" name="crop" value="wajah" checked><span>Ikuti Wajah</span></label>
+          <label><input type="radio" name="crop" value="kiri"><span>Kiri</span></label>
+          <label><input type="radio" name="crop" value="tengah"><span>Tengah</span></label>
+          <label><input type="radio" name="crop" value="kanan"><span>Kanan</span></label>
+          <label><input type="radio" name="crop" value="geser"><span>Geser Manual</span></label>
+        </div>
+        <input type="range" id="cropGeser" min="0" max="100" value="50" aria-label="Geser posisi crop dari kiri ke kanan">
+        <p class="hint">Ikuti Wajah menggeser crop mengikuti pembicara. Geser Manual memakai slider di atas.</p>
+      </div>
+
+      <div class="field">
+        <label>Gaya subtitle</label>
+        <div class="seg" role="radiogroup" aria-label="Gaya subtitle">
+          <label><input type="radio" name="gaya" value="kuning" checked><span>Kuning Besar</span></label>
+          <label><input type="radio" name="gaya" value="putih"><span>Putih Bersih</span></label>
+          <label><input type="radio" name="gaya" value="kotak"><span>Kotak Hitam</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="topik">Topik video</label>
+        <input type="text" id="topik" placeholder="Contoh: tutorial masak rendang, podcast bisnis, ceramah pagi">
+        <p class="hint">Dipakai untuk membuat judul dan caption tiap klip. Kosongkan saja kalau mau memakai nama file.</p>
+      </div>
+
+      <div class="field">
+        <label for="kataKunci">Kata kunci / hashtag</label>
+        <input type="text" id="kataKunci" placeholder="Contoh: rendang, masakan rumahan, resep simpel">
+        <p class="hint">Pisahkan dengan koma. Otomatis jadi hashtag di caption.</p>
+      </div>
+
+      <div class="field">
+        <label>Bahasa ucapan di video</label>
+        <div class="seg" role="radiogroup" aria-label="Bahasa ucapan">
+          <label><input type="radio" name="bahasa" value="indonesian" checked><span>Indonesia</span></label>
+          <label><input type="radio" name="bahasa" value="english"><span>Inggris</span></label>
+          <label><input type="radio" name="bahasa" value="auto"><span>Otomatis</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Model transkripsi (Whisper, jalan di browser)</label>
+        <div class="seg" role="radiogroup" aria-label="Model transkripsi">
+          <label><input type="radio" name="model" value="Xenova/whisper-tiny" checked><span>Cepat, unduh ±40 MB</span></label>
+          <label><input type="radio" name="model" value="Xenova/whisper-base"><span>Lebih akurat, unduh ±80 MB</span></label>
+        </div>
+        <p class="hint">Model diunduh sekali lalu tersimpan di browser. Di HP kelas bawah pakai model Cepat dulu.</p>
+      </div>
+
+      <label class="checkrow" for="autoTranskrip">
+        <input type="checkbox" id="autoTranskrip" checked>
+        <span><b>Transkripsi dulu sebelum memilih momen</b><span>Disarankan, momen dipilih dari isi omongan.</span></span>
+      </label>
+
+      <div class="field">
+        <label for="transkrip">Transkrip ucapan (untuk subtitle dan pemilih momen)</label>
+        <textarea id="transkrip" rows="4" placeholder="Hasil transkripsi dari file video muncul di sini lengkap dengan penanda waktunya. Kamu juga bisa menempel transkrip sendiri, KlipKu membaginya ke tiap klip mengikuti posisi waktunya."></textarea>
+        <div class="segments" id="segments" aria-label="Transkrip per kalimat dengan penanda waktu"></div>
+        <button class="btn primary" id="btnTranskripsi" type="button" style="width:100%;margin-top:10px">Transkripsi dari File Video</button>
+        <div class="progress" id="progressTranskrip"><i></i></div>
+        <div class="status" id="statusSubtitle" role="status" aria-live="polite"></div>
+        <p class="hint">Cadangan bila transkripsi gagal: tempel transkrip manual, atau pakai mikrofon.</p>
+        <button class="btn ghost" id="btnSubtitleOtomatis" type="button" style="width:100%">Cadangan: Dengarkan Lewat Mikrofon</button>
+      </div>
+
+      <button class="btn primary big" id="btnPotong" type="button" disabled>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.8 20 19M8.5 16.2 20 5"/></svg>
+        Potong Otomatis
+      </button>
+      <div class="progress" id="progressMain"><i></i></div>
+      <div class="status" id="statusMain" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="preview-wrap" aria-labelledby="judul-preview">
+      <h3 id="judul-preview">Pratinjau Video</h3>
+      <p class="sub">Ketuk timeline untuk melompat ke detik tertentu.</p>
+      <div class="previewbox" id="previewBox">
+        <div class="empty" id="previewEmpty">Belum ada video. Pilih file di atas untuk mulai.</div>
+        <video id="video" controls playsinline preload="metadata" style="display:none"></video>
+        <div class="suboverlay kuning" id="subOverlay"><span id="subOverlayText"></span></div>
+      </div>
+      <div class="timeline">
+        <canvas id="wave" width="900" height="148" aria-label="Timeline suara video"></canvas>
+        <div class="cap"><span class="mono" id="timeNow">00:00</span><span id="waveCap">Timeline suara muncul setelah video masuk</span><span class="mono" id="timeTotal">00:00</span></div>
+      </div>
+      <p class="fmtline" id="kuotaLine"></p>
+      <p class="fmtline" id="fmtLine"></p>
+      <div class="status" id="statusPreview" role="status" aria-live="polite"></div>
+    </div>
+    </details>
+  </div>
+
+  <!-- HASIL -->
+  <div class="results" id="hasil">
+    <div class="results-head">
+      <div>
+        <h2>Hasil Klip</h2>
+        <p id="hasilSub">Hasil klip muncul di sini.</p>
+      </div>
+      <div class="spacer"></div>
+      <button class="btn" id="btnUnduhSemua" type="button" disabled>Unduh Semua Klip</button>
+    </div>
+    <div class="emptybox" id="hasilKosong">
+<b>Belum ada klip</b>Tempel link di atas, lalu ketuk Buat Klip Langsung.
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div class="bottom-folds">
+  <!-- CARA KERJA -->
+  <section class="block" id="cara-kerja">
+   <details class="fold">
+    <summary>Cara Kerja</summary>
+    <div>
+    <p class="lead">Link YouTube diproses server KlipKu. Upload file diproses di browser kamu.</p>
+    <div class="cols3">
+      <div class="feature">
+        <span class="num">LANGKAH 1</span>
+        <h3>Tempel link YouTube, langsung jadi klip</h3>
+        <p>Podcast, ceramah, tutorial, vlog, sampai video jualan. Centang pernyataan izinnya, pilih durasi, jumlah, dan format klip, lalu ketuk Buat Klip Langsung. Server mengambil videonya (maksimal 30 menit / 200 MB), memprosesnya di server, dan kamu hanya menerima klip jadinya. Tidak ada unduhan video penuh ke HP dan tidak ada tombol potong kedua.</p>
+      </div>
+      <div class="feature">
+        <span class="num">LANGKAH 2</span>
+        <h3>Server menganalisis omongan dan merender klip</h3>
+        <p>Di alur langsung, server membaca caption YouTube video itu bila tersedia, menilai momen dari isi omongannya, lalu merender tiap klip jadi file MP4 dengan watermark KlipKu untuk paket Gratis. Bila caption YouTube tidak tersedia, subtitle klip tampil kosong apa adanya, tidak dikarang. Di alur upload file, transkripsi Whisper dan pemilihan momen berjalan di browser kamu.</p>
+      </div>
+      <div class="feature">
+        <span class="num">LANGKAH 3</span>
+        <h3>Judul, caption, hashtag langsung terisi</h3>
+        <p>Tiap kartu klip langsung tampil dengan judul, caption, dan hashtag yang sudah terisi otomatis, plus subtitle dan alasan momen itu dipilih. Kamu tidak mengetik apa pun: salin judul sendiri atau caption+hashtag sekaligus sekali ketuk, atau edit dulu teksnya sebelum disalin dan klipnya diunduh.</p>
+      </div>
+    </div>
+    <div style="height:18px"></div>
+    <div class="cols3">
+      <div class="feature">
+        <h3>Crop vertikal mengikuti wajah</h3>
+        <p>Hasil klip bisa 9:16 vertikal, 16:9 lebar, atau 1:1 kotak, di kedua alur. Khusus alur upload file dan ambil video penuh, crop digeser mengikuti wajah pembicara yang terdeteksi di browser, dengan posisi manual kiri, tengah, kanan, atau geser sebagai cadangan.</p>
+      </div>
+      <div class="feature">
+        <h3>Geser awal dan akhir klip</h3>
+        <p>Di alur upload file dan ambil video penuh, detik mulai dan selesai tiap klip bisa digeser di kartunya sebelum dirender. Di alur langsung, klip sudah dirender server, jadi yang bisa diubah adalah judul, caption, hashtag, dan teks subtitlenya.</p>
+      </div>
+      <div class="feature">
+        <h3>File subtitle terpisah</h3>
+        <p>Subtitle tiap klip bisa diunduh sebagai file .srt untuk diupload ke YouTube, selama subtitlenya tidak kosong.</p>
+      </div>
+    </div>
+    </div>
+   </details>
+  </section>
+  <!-- HARGA -->
+  <section class="block" id="harga">
+   <details class="fold">
+    <summary>Harga</summary>
+    <div>
+    <p class="lead">Gratis bisa dipakai sekarang. Pro menghilangkan watermark dan batas harian, pembayarannya belum dibuka.</p>
+    <div class="cols2">
+      <div class="feature price-card">
+        <h3>Gratis</h3>
+        <p class="price">Rp0</p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Langsung jadi klip dari link YouTube sesudah server disambungkan (maksimal 30 menit) tanpa mengunduh video penuh, judul, caption, dan hashtag terisi otomatis; atau upload file dengan transkripsi Whisper pilihan Indonesia, Inggris, atau otomatis</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Potong otomatis sampai 8 klip per video, momen dipilih dari isi omongan</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Subtitle sinkron menempel di video + file .srt, judul, caption, dan hashtag</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Crop vertikal mengikuti wajah, atau posisi manual</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Batasnya: watermark kecil KlipKu di hasil klip, dan maksimal 3 klip diunduh per hari</li>
+        </ul>
+        <a class="btn primary" href="#studio">Pakai Gratis Sekarang</a>
+      </div>
+      <div class="feature price-card pop">
+        <span class="tag">Harga pengguna pertama &middot; pembayaran belum dibuka</span>
+        <h3>Pro</h3>
+        <p class="price">Rp29.000<small> / bulan</small></p>
+        <p style="color:var(--muted);margin:0;font-size:.93rem">Harga pengguna pertama. Harga normal Rp49.000 per bulan menyusul sesudah masa pengguna pertama selesai.</p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Semua fitur paket Gratis, termasuk transkripsi dan pelacak wajah penuh</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Tanpa watermark di hasil klip</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Unduh klip tanpa batas harian</li>
+        </ul>
+        <button class="btn" type="button" data-paket="Pro">Pilih Paket Pro</button>
+      </div>
+    </div>
+    <div class="paynote" id="payNote" role="status"></div>
+    </div>
+   </details>
+  </section>
+  <!-- SYARAT & PRIVASI -->
+  <section class="block" id="syarat">
+   <details class="fold">
+    <summary>Syarat, Privasi, dan Pertanyaan</summary>
+    <div>
+    <details>
+      <summary>Kebijakan Privasi</summary>
+      <div>
+        <p>Ada tiga jalan, dan perlakuannya beda. <b>Langsung Jadi Klip dari link YouTube (alur utama):</b> link yang kamu tempel dikirim ke server KlipKu, server mengunduh dan memproses videonya di server, menganalisis omongannya dari caption YouTube bila tersedia, merender klipnya, dan kamu hanya menerima file klip jadinya. Video penuh tidak turun ke perangkatmu. File sementara di server terhapus sesudah pekerjaan selesai. <b>Ambil Video Penuh:</b> server mengunduh videonya, video singgah sementara di server lalu terhapus, dan file penuhnya dikirim turun ke browser kamu untuk dipotong di perangkatmu. <b>Upload file:</b> video diproses seluruhnya di browser perangkat kamu, tidak dikirim dan tidak disimpan di server mana pun.</p>
+        <p>Pernyataan izin yang kamu centang sebelum membuat klip dari link YouTube ikut dikirim ke server KlipKu sebagai syarat pemrosesan. Alamat server yang diatur pemilik di Pengaturan Pemilik tersimpan lokal di browser ini.</p>
+        <p>Kuota unduhan paket Gratis (maksimal 3 klip per hari) dihitung dan disimpan lokal di browser kamu, hanya berisi tanggal dan jumlah unduhan hari itu. Tidak dikirim ke mana pun.</p>
+        <p>KlipKu tidak meminta akun, nama, email, atau nomor telepon untuk memakai alat clip ini. Teks yang kamu ketik (topik, kata kunci, transkrip, subtitle, caption) juga hanya ada di halaman ini selama kamu memakainya.</p>
+        <p>Transkripsi utama memakai model Whisper yang diunduh sekali dari CDN publik (jsDelivr dan Hugging Face) lalu disimpan cache browser. Model itu berjalan di perangkatmu: suara video dibaca dari file di perangkatmu dan tidak dikirim ke server untuk transkripsi. Deteksi wajah untuk crop juga berjalan di browser, model kecilnya diunduh dari CDN yang sama.</p>
+        <p>Pengecualian lain: bila kamu menekan tombol cadangan Dengarkan Lewat Mikrofon, browser memakai layanan pengenalan ucapan bawaannya (di Chrome, layanan Google) dan suara yang ditangkap mikrofon dikirim ke layanan itu. Tombol itu hanya jalan bila kamu menekannya dan memberi izin mikrofon.</p>
+        <p>Halaman ini memuat huruf Plus Jakarta Sans dan IBM Plex Mono dari Google Fonts, jadi browser kamu menghubungi server Google untuk mengambil file huruf tersebut. Tidak ada layanan pelacakan iklan di halaman ini.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Syarat Layanan</summary>
+      <div>
+        <p>Kamu bertanggung jawab atas video yang kamu potong. Gunakan hanya video milikmu sendiri atau video yang kamu punya izin untuk mengedit dan mengunggahnya ulang. Membuat klip dari link YouTube mewajibkan centang pernyataan izin itu, dan server membatasi video maksimal 30 menit / 200 MB.</p>
+        <p>Hasil klip, subtitle, judul, dan caption adalah bahan bantu. Periksa lagi isi dan ketepatan teksnya sebelum diupload ke platform mana pun, termasuk kesesuaiannya dengan aturan platform tersebut.</p>
+        <p>KlipKu disediakan apa adanya. Hasil potongan mengikuti kemampuan browser dan perangkat kamu, termasuk format video yang didukung dan kecepatan render saat mengunduh klip.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Pertanyaan yang sering muncul</summary>
+      <div>
+        <p><b>Kenapa unduh klip butuh waktu selama durasi klip?</b> Itu hanya di alur upload file dan ambil video penuh, karena klip dirender di browser sambil videonya diputar. Di alur langsung dari link YouTube, server yang merender, kamu tinggal menunggu statusnya selesai lalu mengunduh file klip jadinya.</p>
+        <p><b>Format hasil unduhannya apa?</b> Klip dari alur langsung YouTube hasilnya MP4 dari server. Klip dari alur browser mengikuti browser kamu, umumnya WebM di Chrome dan Android, MP4 di Safari. Semuanya bisa diupload ke YouTube Shorts, TikTok, dan Instagram Reels.</p>
+        <p><b>Seberapa akurat transkripsinya?</b> Model Cepat (Whisper tiny) ringan untuk HP tetapi bisa salah dengar nama, istilah, dan ucapan cepat. Model Lebih akurat (Whisper base) lebih baik tetapi unduhannya lebih besar dan prosesnya lebih lama. Periksa transkrip dan subtitle sebelum upload, semuanya bisa diubah. Bila perangkatmu tidak kuat, tempel transkrip manual atau pakai tombol cadangan mikrofon.</p>
+        <p><b>Bisa tempel link YouTube saja, tanpa download dulu?</b> Bisa, itu alur utamanya, sesudah server KlipKu dipasang pemiliknya. Tempel link-nya, centang pernyataan izin, pilih durasi, jumlah, dan format klip, lalu ketuk Buat Klip Langsung. Server memproses videonya (maksimal 30 menit / 200 MB) dan kartu klipnya langsung tampil dengan judul, caption, dan hashtag terisi otomatis. Kamu tidak mengunduh video penuh ke HP. Server gratis bisa tidur saat lama tidak dipakai, jadi pekerjaan pertama bisa menunggu sekitar 1 menit sampai server bangun. Bila caption YouTube video itu tidak tersedia, subtitle klip tampil kosong apa adanya. Video privat, video yang diblokir YouTube, dan siaran live tidak bisa diproses dari link; untuk itu unduh video milikmu dari YouTube Studio lalu upload file-nya di sini.</p>
+        <p><b>Video saya tidak bisa dibuka, kenapa?</b> Biasanya format atau codec videonya tidak didukung browser. Coba ubah dulu ke MP4 (H.264) lewat aplikasi galeri atau editor di HP kamu, lalu upload lagi.</p>
+      </div>
+    </details>
+    </div>
+   </details>
+  </section>
+  <details class="serverbox" id="serverBox">
+          <summary>Pengaturan Pemilik</summary>
+          <div>
+            <label for="apiBaseInput" style="font-weight:700;font-size:.9rem;display:block;margin-bottom:8px">Alamat server pengambil YouTube</label>
+            <div class="serverrow">
+              <input type="text" id="apiBaseInput" placeholder="https://nama-server.onrender.com" inputmode="url" autocomplete="off">
+              <button class="btn" id="btnApiSave" type="button">Simpan &amp; Tes</button>
+              <button class="btn ghost" id="btnApiClear" type="button">Hapus</button>
+            </div>
+            <div class="status" id="apiStatus" role="status" aria-live="polite"></div>
+            <p class="hint">Khusus pemilik KlipKu. Pengguna biasa tidak perlu membuka bagian ini: link YouTube ditempel di kolom Link YouTube di atas, bukan di sini. Alamat server adalah alamat layanan KlipKu sendiri, contoh https://klipku-backend.onrender.com. Kosongkan saja bila server belum dipasang, alamatnya terisi otomatis sesudah server dipasang.</p>
+          </div>
+        </details>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 KlipKu. Clip video otomatis dengan subtitle, judul, dan caption.</span>
+    <nav aria-label="Menu bawah">
+      <a href="#studio">Studio Clip</a>
+      <a href="#harga">Harga</a>
+      <a href="#syarat">Syarat &amp; Privasi</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<video id="thumbVideo" muted playsinline preload="auto" style="display:none"></video>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var fileInput=$("fileInput"),drop=$("drop"),video=$("video"),thumbVideo=$("thumbVideo");
+var btnPotong=$("btnPotong"),statusMain=$("statusMain"),statusPreview=$("statusPreview");
+var progressMain=$("progressMain"),grid=$("grid"),hasilKosong=$("hasilKosong");
+var wave=$("wave"),subOverlay=$("subOverlay"),subOverlayText=$("subOverlayText");
+var state={file:null,url:null,duration:0,peaks:null,audio16k:null,words:[],segments:[],scene:null,clips:[],active:-1,exporting:false,playUntil:null,transcribing:false,ytBusy:false,ytCancel:false,ytMode:null,cropX:0.5,cropTarget:0.5,faceTimer:null};
+
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2600)}
+function setStatus(el,msg,kind){el.textContent=msg;el.className="status show"+(kind?" "+kind:"")}
+function clearStatus(el){el.className="status";el.textContent=""}
+function fmt(s){s=Math.max(0,Math.round(s||0));var m=Math.floor(s/60),d=s%60;return (m<10?"0":"")+m+":"+(d<10?"0":"")+d}
+function fmtSize(b){if(b>1073741824)return (b/1073741824).toFixed(2)+" GB";if(b>1048576)return (b/1048576).toFixed(1)+" MB";return Math.round(b/1024)+" KB"}
+function radio(name){var el=document.querySelector('input[name="'+name+'"]:checked');return el?el.value:""}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+
+/* ---------- Upload ---------- */
+$("btnPilih").addEventListener("click",function(){fileInput.click()});
+$("btnUploadMain").addEventListener("click",function(){
+  $("uploadBox").open=true;
+  fileInput.click();
+});
+drop.addEventListener("click",function(e){if(e.target.id!=="btnPilih")fileInput.click()});
+["dragenter","dragover"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over")})});
+["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over")})});
+drop.addEventListener("drop",function(e){var f=e.dataTransfer.files&&e.dataTransfer.files[0];if(f)loadFile(f)});
+fileInput.addEventListener("change",function(){if(fileInput.files[0])loadFile(fileInput.files[0])});
+
+function loadFile(f,opts){
+  opts=opts||{};
+  $("uploadBox").open=true;
+  clearStatus(statusMain);clearStatus(statusPreview);
+  if(f.type&&f.type.indexOf("video")!==0){setStatus(statusMain,"File itu bukan video. Pilih file MP4, WebM, atau MOV.","err");return}
+  if(state.url)URL.revokeObjectURL(state.url);
+  state.file=f;state.url=URL.createObjectURL(f);state.clips=[];state.peaks=null;state.audio16k=null;state.words=[];state.segments=[];state.scene=null;state.active=-1;$('segments').className='segments';$('segments').innerHTML='';
+  renderClips();drawWave();
+  video.src=state.url;thumbVideo.src=state.url;
+  video.style.display="block";$("previewEmpty").style.display="none";
+  var info=$("fileInfo");info.className="fileinfo show";
+  info.innerHTML="<b>"+esc(f.name)+"</b><span>"+fmtSize(f.size)+" &middot; membaca durasi video...</span>";
+  btnPotong.disabled=true;
+  video.onloadedmetadata=function(){
+    state.duration=video.duration;
+    if(!isFinite(state.duration)||state.duration<=0){
+      setStatus(statusMain,"Durasi video tidak terbaca di browser ini. Coba ubah videonya ke MP4 (H.264) lalu upload lagi.","err");return;
+    }
+    info.innerHTML="<b>"+esc(f.name)+"</b><span>Durasi "+fmt(state.duration)+" &middot; "+video.videoWidth+"x"+video.videoHeight+" &middot; "+fmtSize(f.size)+"</span>";
+    $("timeTotal").textContent=fmt(state.duration);
+    btnPotong.disabled=false;
+    setStatus(statusMain,opts.source==="youtube"
+      ?"Video dari YouTube sudah masuk alat potong. Atur durasi dan format klip, lalu tekan Potong Otomatis."
+      :"Video siap. Atur durasi dan format klip, lalu tekan Potong Otomatis.","ok");
+    if(opts.topic&&!$("topik").value)$("topik").value=opts.topic;
+    if(!$("topik").value)$("topik").placeholder="Contoh topik untuk: "+cleanName(f.name);
+  };
+  video.onerror=function(){
+    setStatus(statusMain,"Browser tidak bisa membuka video ini, biasanya karena codec-nya tidak didukung. Ubah dulu ke MP4 (H.264) lewat aplikasi galeri atau editor di HP kamu, lalu upload lagi.","err");
+    btnPotong.disabled=true;
+  };
+}
+function cleanName(n){return n.replace(/\.[^.]+$/,"").replace(/[-_]+/g," ").replace(/\s+/g," ").trim()}
+
+/* ---------- Analisis suara ---------- */
+function analyzeAudioRaw(){
+  return state.file.arrayBuffer().then(function(buf){
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)throw new Error("no-audio-context");
+    var ctx=new AC();
+    return ctx.decodeAudioData(buf).then(function(audio){
+      var ch=audio.getChannelData(0);
+      var ch2=audio.numberOfChannels>1?audio.getChannelData(1):null;
+      var step=Math.max(1,Math.floor(audio.sampleRate*0.25));
+      var peaks=[];
+      for(var i=0;i<ch.length;i+=step){
+        var sum=0,n=0;
+        for(var j=i;j<Math.min(i+step,ch.length);j+=Math.max(1,Math.floor(step/60))){
+          var v=ch[j];if(ch2)v=(v+ch2[j])/2;sum+=v*v;n++;
+        }
+        peaks.push(Math.sqrt(sum/Math.max(1,n)));
+      }
+      state.peaks=peaks;
+      return resample16k(audio).then(function(mono){
+        state.audio16k=mono;
+        if(ctx.close)ctx.close();
+        return peaks; /* tiap nilai = 0,25 detik */
+      });
+    });
+  });
+}
+function resample16k(audio){
+  var len=Math.ceil(audio.duration*16000);
+  var OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+  if(!OC)return Promise.resolve(null);
+  var off=new OC(1,len,16000);
+  var src=off.createBufferSource();src.buffer=audio;src.connect(off.destination);src.start(0);
+  return off.startRendering().then(function(rendered){
+    return rendered.getChannelData(0).slice(0);
+  }).catch(function(){return null});
+}
+function ensureAudio(){
+  if(state.peaks&&state.audio16k)return Promise.resolve(state.peaks);
+  return analyzeAudioRaw();
+}
+
+function pickMoments(peaks,clipDur,maxClips){
+  var dur=state.duration;
+  if(dur<=clipDur+1)return[{start:0,end:dur,score:100}];
+  var win=Math.round(clipDur/0.25),scores=[];
+  var prefix=[0];
+  for(var i=0;i<peaks.length;i++)prefix.push(prefix[i]+peaks[i]);
+  for(var s=0;s+win<=peaks.length;s+=4){ /* geser tiap 1 detik */
+    var avg=(prefix[s+win]-prefix[s])/win;
+    var peak=0;for(var k=s;k<s+win;k+=4)if(peaks[k]>peak)peak=peaks[k];
+    scores.push({start:s*0.25,value:avg*0.75+peak*0.25});
+  }
+  scores.sort(function(a,b){return b.value-a.value});
+  var maxV=scores.length?scores[0].value:1;
+  var picked=[];
+  for(var i2=0;i2<scores.length&&picked.length<maxClips;i2++){
+    var c=scores[i2],overlap=false;
+    for(var p=0;p<picked.length;p++){
+      if(Math.abs(picked[p].start-c.start)<clipDur*0.85){overlap=true;break}
+    }
+    if(!overlap)picked.push({start:c.start,end:Math.min(dur,c.start+clipDur),score:Math.max(35,Math.round(c.value/maxV*100))});
+  }
+  picked.sort(function(a,b){return a.start-b.start});
+  return picked;
+}
+function pickEven(clipDur,maxClips){
+  var dur=state.duration,out=[];
+  if(dur<=clipDur+1)return[{start:0,end:dur,score:80}];
+  var n=Math.min(maxClips,Math.max(1,Math.floor(dur/clipDur)));
+  for(var i=0;i<n;i++){
+    var start=(dur-clipDur)*(n===1?0.5:i/(n-1)*0.92+0.04);
+    out.push({start:start,end:start+clipDur,score:80-i*4});
+  }
+  return out;
+}
+
+/* ---------- Transkripsi Whisper dari file ---------- */
+var transcriberCache={};
+function loadScriptOnce(src){
+  return new Promise(function(resolve,reject){
+    var old=document.querySelector('script[src="'+src+'"]');
+    if(old){resolve();return}
+    var sc=document.createElement("script");sc.src=src;sc.async=true;
+    sc.onload=function(){resolve()};sc.onerror=function(){reject(new Error("gagal memuat "+src))};
+    document.head.appendChild(sc);
+  });
+}
+function setTranskripProgress(pct,text){
+  var bar=$("progressTranskrip");
+  if(pct==null){bar.className="progress";return}
+  bar.className="progress show";bar.firstElementChild.style.width=Math.max(0,Math.min(100,pct))+"%";
+  if(text)setStatus($("statusSubtitle"),text);
+}
+function getTranscriber(modelId,onProgress){
+  if(transcriberCache[modelId])return Promise.resolve(transcriberCache[modelId]);
+  var url="https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2/dist/transformers.min.js";
+  return import(url).then(function(mod){
+    if(mod.env){mod.env.allowLocalModels=false;mod.env.useBrowserCache=true}
+    var files={};
+    return mod.pipeline("automatic-speech-recognition",modelId,{
+      quantized:true,
+      progress_callback:function(pr){
+        if(!pr||!pr.file)return;
+        if(pr.status==="progress"&&pr.total)files[pr.file]={loaded:pr.loaded||0,total:pr.total};
+        else if(pr.status==="done"&&files[pr.file])files[pr.file].loaded=files[pr.file].total;
+        var loaded=0,total=0;
+        Object.keys(files).forEach(function(k){loaded+=files[k].loaded;total+=files[k].total});
+        if(total>0&&onProgress)onProgress(Math.round(loaded/total*100),loaded,total);
+      }
+    });
+  }).then(function(tr){transcriberCache[modelId]=tr;return tr});
+}
+function buildSegments(words){
+  var segs=[],cur=null;
+  words.forEach(function(w){
+    var start=w.timestamp[0],end=w.timestamp[1]==null?start+0.4:w.timestamp[1];
+    if(!cur||start-cur.end>1.6||cur.words.length>=14){
+      cur={start:start,end:end,words:[w]};segs.push(cur);
+    }else{cur.words.push(w);cur.end=end}
+    if(/[.!?]$/.test(w.text.trim())&&cur.words.length>=4)cur=null;
+  });
+  segs.forEach(function(sg){sg.text=sg.words.map(function(w){return w.text.trim()}).join(" ").replace(/\s+([,.!?])/g,"$1")});
+  return segs;
+}
+function renderSegments(){
+  var box=$("segments");
+  if(!state.segments.length){box.className="segments";box.innerHTML="";return}
+  box.className="segments show";
+  box.innerHTML=state.segments.map(function(sg){
+    return '<div><span class="mono">'+fmt(sg.start)+'</span>'+esc(sg.text)+'</div>';
+  }).join("");
+}
+function transcribeFromFile(){
+  var st=$("statusSubtitle");
+  if(state.transcribing)return Promise.reject(new Error("transkripsi sedang berjalan"));
+  if(!state.file){setStatus(st,"Upload video dulu, baru transkripsi dari file bisa jalan.","err");return Promise.reject(new Error("belum ada video"))}
+  state.transcribing=true;
+  var btn=$("btnTranskripsi");btn.disabled=true;btn.textContent="Mentranskripsi...";
+  var modelId=radio("model"),lang=radio("bahasa");
+  var started=Date.now();
+  setTranskripProgress(2,"Menyiapkan suara dari file video...");
+  return ensureAudio().then(function(){
+    if(!state.audio16k)throw new Error("suara video tidak bisa dibaca browser ini");
+    setTranskripProgress(5,"Memuat model Whisper. Unduhan pertama "+(modelId.indexOf("base")>=0?"sekitar 80 MB":"sekitar 40 MB")+", sesudah itu tersimpan di cache browser.");
+    return getTranscriber(modelId,function(pct,loaded,total){
+      setTranskripProgress(5+pct*0.45,"Mengunduh model Whisper: "+pct+"% ("+fmtSize(loaded)+" dari "+fmtSize(total)+"). Sekali saja, berikutnya dari cache.");
+    });
+  }).then(function(tr){
+    var audio=state.audio16k,chunkSec=30,totalChunks=Math.max(1,Math.ceil(audio.length/16000/chunkSec));
+    var allWords=[],chain=Promise.resolve();
+    var runChunk=function(idx){
+      var from=idx*chunkSec*16000,to=Math.min(audio.length,(idx+1)*chunkSec*16000);
+      var slice=audio.slice(from,to);
+      var opts={task:"transcribe",return_timestamps:"word",chunk_length_s:30,stride_length_s:5};
+      if(lang!=="auto")opts.language=lang;
+      setTranskripProgress(50+Math.round(idx/totalChunks*48),
+        "Mentranskripsi bagian "+(idx+1)+" dari "+totalChunks+" ("+fmt(idx*chunkSec)+" sampai "+fmt(Math.min(state.duration,(idx+1)*chunkSec))+"). Di HP ini bisa lebih lama dari durasi videonya, jangan tutup halaman.");
+      return tr(slice,opts).then(function(out){
+        var chunks=(out&&out.chunks)||[];
+        chunks.forEach(function(c){
+          var t=c.timestamp||[0,null];
+          var text=(c.text||"").trim();
+          if(!text)return;
+          allWords.push({text:text,timestamp:[(t[0]||0)+idx*chunkSec,(t[1]==null?(t[0]||0)+0.4:t[1])+idx*chunkSec]});
+        });
+        if(!chunks.length&&out&&out.text&&out.text.trim()){
+          out.text.trim().split(/\s+/).forEach(function(w,k,arr){
+            var span=chunkSec/arr.length;
+            allWords.push({text:w,timestamp:[idx*chunkSec+k*span,idx*chunkSec+(k+1)*span]});
+          });
+        }
+      });
+    };
+    for(var i=0;i<totalChunks;i++)(function(idx){chain=chain.then(function(){return runChunk(idx)})})(i);
+    return chain.then(function(){return allWords});
+  }).then(function(words){
+    /* jaga urutan asli ucapan, penanda waktu model kecil kadang mundur di akhir */
+    var lastStart=0;
+    words.forEach(function(w){
+      if(w.timestamp[0]<lastStart)w.timestamp[0]=lastStart;
+      if(w.timestamp[1]==null||w.timestamp[1]<w.timestamp[0])w.timestamp[1]=w.timestamp[0]+0.3;
+      lastStart=w.timestamp[0];
+    });
+    state.words=words;
+    state.segments=buildSegments(words);
+    $("transkrip").value=state.segments.map(function(sg){return sg.text}).join(" ");
+    renderSegments();
+    setTranskripProgress(100);
+    var secs=Math.round((Date.now()-started)/1000);
+    if(words.length){
+      setStatus(st,"Transkripsi selesai dalam "+secs+" detik: "+words.length+" kata, "+state.segments.length+" kalimat bertanda waktu. Periksa teksnya, model kecil bisa salah dengar nama dan istilah. Tekan Potong Otomatis untuk memilih momen dari isi omongan ini.","ok");
+    }else{
+      setStatus(st,"Tidak ada ucapan yang tertangkap dari file ini. Cek apakah videonya memang ada suara bicara yang jelas, coba model Lebih akurat, atau tempel transkrip manual.","err");
+    }
+    setTimeout(function(){setTranskripProgress(null)},800);
+    return words;
+  }).catch(function(err){
+    setTranskripProgress(null);
+    setStatus(st,"Transkripsi dari file gagal di perangkat atau browser ini ("+(err&&err.message?err.message:err)+"). Jalan keluar: coba model Cepat, pakai video yang lebih pendek, buka di Chrome, atau tempel transkrip manual di kolom di atas. Momen tetap bisa dipilih dari energi suara.","err");
+    throw err;
+  }).then(function(words){
+    state.transcribing=false;btn.disabled=false;btn.textContent="Transkripsi Ulang dari File Video";
+    return words;
+  },function(err){
+    state.transcribing=false;btn.disabled=false;btn.textContent="Transkripsi dari File Video";
+    throw err;
+  });
+}
+$("btnTranskripsi").addEventListener("click",function(){
+  transcribeFromFile().then(function(){
+    if(state.clips.length)refreshClipSubtitles();
+  }).catch(function(){});
+});
+$("transkrip").addEventListener("input",function(){
+  /* teks diubah manual: penanda waktu kata tidak lagi dijamin cocok */
+  if(state.words.length&&$("transkrip").value.trim()!==state.segments.map(function(sg){return sg.text}).join(" ")){
+    state.words=[];state.segments=[];renderSegments();
+    setStatus($("statusSubtitle"),"Transkrip diubah manual. Subtitle tiap klip akan dibagi mengikuti posisi waktu dari teks ini. Untuk penanda waktu per kata, jalankan transkripsi dari file lagi.");
+  }
+});
+function refreshClipSubtitles(){
+  state.clips.forEach(function(c){
+    var cues=cuesForClip(c);
+    if(cues.length){c.cues=cues;c.subtitle=cues.map(function(q){return q.text}).join("\n")}
+  });
+  renderClips();
+}
+function cuesForClip(c){
+  if(!state.words.length)return[];
+  var words=state.words.filter(function(w){return w.timestamp[1]>=c.start&&w.timestamp[0]<=c.end});
+  if(!words.length)return[];
+  var cues=[],cur=null;
+  words.forEach(function(w){
+    var start=Math.max(c.start,w.timestamp[0]),end=Math.min(c.end,w.timestamp[1]==null?w.timestamp[0]+0.4:w.timestamp[1]);
+    if(!cur||cur.words.length>=6||start-cur.end>0.9||(end-cur.start)>3.2){
+      cur={start:start,end:end,words:[w.text.trim()]};cues.push(cur);
+    }else{cur.words.push(w.text.trim());cur.end=end}
+  });
+  cues.forEach(function(q){q.text=q.words.join(" ").replace(/\s+([,.!?])/g,"$1");delete q.words});
+  return cues;
+}
+
+/* ---------- Skor dari isi omongan ---------- */
+var hookWords=["kenapa","mengapa","bagaimana","ternyata","rahasia","jangan","stop","berhenti","dengar","perhatikan","penting","bahaya","gagal","berhasil","sukses","uang","gratis","mahal","murah","pertama","terakhir","selalu","tidak pernah","mustahil","ajaib","kaget","marah","sedih","takut","cinta","benci","masalah","solusi","cara","trik","kesalahan","benar","salah","bohong","jujur","why","how","never","always","secret","mistake","money","free","stop","listen","important","danger","fail","success","love","hate","truth","lie","first","last","best","worst"];
+function segmentScore(sg){
+  var text=" "+sg.text.toLowerCase()+" ",score=0,reasons=[];
+  if(sg.text.indexOf("?")>=0){score+=3;reasons.push("Ada pertanyaan")}
+  if(/\d/.test(sg.text)){score+=2.5;reasons.push("Menyebut angka")}
+  var hits=0;
+  hookWords.forEach(function(w){if(text.indexOf(" "+w)>=0||text.indexOf(w+" ")>=0)hits++});
+  if(hits){score+=Math.min(4,hits*1.4);reasons.push("Kata hook atau emosi")}
+  var words=sg.text.split(/\s+/).length;
+  if(words>=7&&words<=22)score+=1;
+  return{score:score,reasons:reasons};
+}
+function detectScenes(){
+  return new Promise(function(resolve){
+    if(state.scene){resolve(state.scene);return}
+    if(!state.duration||thumbVideo.readyState<1){resolve(null);return}
+    var step=Math.max(1,state.duration/90),times=[];
+    for(var t=step;t<state.duration-0.2;t+=step)times.push(t);
+    if(!times.length){resolve(null);return}
+    var cv=document.createElement("canvas");cv.width=64;cv.height=36;
+    var cx=cv.getContext("2d",{willReadFrequently:true});
+    var prev=null,scores={},i=0,done=false;
+    var finish=function(){if(done)return;done=true;state.scene=scores;resolve(scores)};
+    var timer=setTimeout(finish,20000);
+    var next=function(){
+      if(i>=times.length){clearTimeout(timer);finish();return}
+      var t=times[i++];
+      var onSeek=function(){
+        thumbVideo.removeEventListener("seeked",onSeek);
+        try{
+          cx.drawImage(thumbVideo,0,0,64,36);
+          var d=cx.getImageData(0,0,64,36).data;
+          if(prev){
+            var diff=0,n=0;
+            for(var k=0;k<d.length;k+=16){diff+=Math.abs(d[k]-prev[k])+Math.abs(d[k+1]-prev[k+1])+Math.abs(d[k+2]-prev[k+2]);n++}
+            scores[Math.round(t)]=diff/Math.max(1,n)/3;
+          }
+          prev=d;
+        }catch(e){}
+        next();
+      };
+      thumbVideo.addEventListener("seeked",onSeek);
+      try{thumbVideo.currentTime=t}catch(e){onSeek()}
+      setTimeout(function(){if(!done&&thumbVideo.currentTime!==t){thumbVideo.removeEventListener("seeked",onSeek);next()}},1200);
+    };
+    next();
+  });
+}
+function pickMomentsSmart(peaks,clipDur,maxClips){
+  var dur=state.duration;
+  if(dur<=clipDur+1)return[{start:0,end:dur,score:100,reasons:["Seluruh video"]}];
+  var win=Math.round(clipDur/0.25),prefix=[0],i;
+  for(i=0;i<peaks.length;i++)prefix.push(prefix[i]+peaks[i]);
+  var maxAvg=0,raw=[];
+  for(var s=0;s+win<=peaks.length;s+=4){
+    var avg=(prefix[s+win]-prefix[s])/win;
+    if(avg>maxAvg)maxAvg=avg;
+    raw.push({start:s*0.25,avg:avg});
+  }
+  var segScores=state.segments.map(function(sg){var r=segmentScore(sg);return{sg:sg,score:r.score,reasons:r.reasons}});
+  var maxSeg=1;segScores.forEach(function(x){if(x.score>maxSeg)maxSeg=x.score});
+  var sceneMax=1;
+  if(state.scene)Object.keys(state.scene).forEach(function(k){if(state.scene[k]>sceneMax)sceneMax=state.scene[k]});
+  var candidates=raw.map(function(c){
+    var end=c.start+clipDur,reasons=[];
+    var energy=maxAvg?c.avg/maxAvg:0;
+    var content=0,density=0,pauseBonus=0;
+    segScores.forEach(function(x){
+      if(x.sg.end>=c.start&&x.sg.start<=end){
+        content+=x.score;
+        x.reasons.forEach(function(r){if(reasons.indexOf(r)<0)reasons.push(r)});
+      }
+    });
+    var wordsIn=state.words.filter(function(w){return w.timestamp[0]>=c.start&&w.timestamp[0]<=end}).length;
+    density=Math.min(1,wordsIn/Math.max(1,clipDur*2.2));
+    if(wordsIn>clipDur*1.6)reasons.push("Bicara padat");
+    /* jeda sebelum momen: hening lalu bicara mulai, tanda awal topik */
+    var before=state.words.filter(function(w){return w.timestamp[1]<c.start&&w.timestamp[1]>c.start-4});
+    var firstIn=state.words.filter(function(w){return w.timestamp[0]>=c.start&&w.timestamp[0]<=c.start+3});
+    if(before.length&&firstIn.length&&firstIn[0].timestamp[0]-before[before.length-1].timestamp[1]>1.2){
+      pauseBonus=0.6;reasons.push("Awal sesudah jeda");
+    }
+    var sceneScore=0;
+    if(state.scene){
+      Object.keys(state.scene).forEach(function(k){
+        var t=parseFloat(k);
+        if(t>=c.start&&t<=end)sceneScore=Math.max(sceneScore,state.scene[k]/sceneMax);
+      });
+      if(sceneScore>0.55)reasons.push("Perubahan adegan");
+    }
+    if(energy>0.72)reasons.push("Energi suara tinggi");
+    var hasText=state.words.length>0;
+    var value=hasText
+      ? (Math.min(1,content/(maxSeg*2.2))*0.42+density*0.18+energy*0.25+sceneScore*0.09+pauseBonus*0.06)
+      : (energy*0.85+sceneScore*0.15);
+    return{start:c.start,end:Math.min(dur,end),value:value,reasons:reasons.slice(0,4)};
+  });
+  candidates.sort(function(a,b){return b.value-a.value});
+  var maxV=candidates.length?candidates[0].value:1,picked=[];
+  for(i=0;i<candidates.length&&picked.length<maxClips;i++){
+    var c=candidates[i],overlap=false;
+    for(var p=0;p<picked.length;p++)if(Math.abs(picked[p].start-c.start)<clipDur*0.85){overlap=true;break}
+    if(!overlap)picked.push({start:c.start,end:c.end,score:Math.max(35,Math.round(c.value/Math.max(0.01,maxV)*100)),reasons:c.reasons.length?c.reasons:["Energi suara"]});
+  }
+  if(picked.length<maxClips){
+    for(i=0;i<candidates.length&&picked.length<maxClips;i++){
+      var c2=candidates[i],tooClose=false;
+      for(var q=0;q<picked.length;q++)if(Math.abs(picked[q].start-c2.start)<clipDur*0.45){tooClose=true;break}
+      if(!tooClose)picked.push({start:c2.start,end:c2.end,score:Math.max(35,Math.round(c2.value/Math.max(0.01,maxV)*100)),reasons:c2.reasons.length?c2.reasons:["Energi suara"]});
+    }
+  }
+  picked.sort(function(a,b){return a.start-b.start});
+  return picked;
+}
+function bestSentenceIn(c){
+  var inside=state.segments.filter(function(sg){return sg.end>=c.start&&sg.start<=c.end});
+  if(!inside.length)return null;
+  var best=null,bestScore=-1;
+  inside.forEach(function(sg){
+    var sc=segmentScore(sg).score+Math.min(2,sg.text.split(/\s+/).length/8);
+    if(sc>bestScore){bestScore=sc;best=sg}
+  });
+  return best;
+}
+function titleFromTranscript(c,i){
+  var sg=bestSentenceIn(c);
+  if(!sg)return null;
+  var t=sg.text.replace(/\s+/g," ").trim();
+  if(t.length>78)t=t.slice(0,75).replace(/\s+\S*$/,"")+"...";
+  t=t.charAt(0).toUpperCase()+t.slice(1);
+  return t;
+}
+function captionFromTranscript(c,title){
+  var sg=bestSentenceIn(c);
+  var quote=sg?('"'+sg.text.trim()+'"'):"";
+  return title+"\n\n"+(quote?quote+"\n\n":"")+"Potongan dari video lengkapnya, tonton sampai habis lalu tulis pendapatmu di komentar.\n\n"+hashtags();
+}
+
+/* ---------- Link YouTube lewat server pengambil ----------
+   Pemilik KlipKu: alamat server Render bisa ditulis permanen di API_BASE
+   di bawah ini (contoh "https://klipku-server.onrender.com"), atau ditempel
+   sekali lewat Pengaturan Pemilik di bawah halaman, tersimpan di browser ini
+   dan menimpa API_BASE. Kosong = fitur link belum disambungkan. */
+var API_BASE="";
+var API_STORAGE_KEY="klipku-api-base";
+var YT_MSG="Itu alamat YouTube, bukan alamat server KlipKu. Kosongkan saja, alamat server akan terisi otomatis sesudah server dipasang.";
+function isYoutubeHost(host){
+  host=String(host||"").toLowerCase();
+  return host==="youtu.be"||host.endsWith(".youtu.be")||
+    host==="youtube.com"||host.endsWith(".youtube.com")||
+    host==="youtube-nocookie.com"||host.endsWith(".youtube-nocookie.com")||
+    host.endsWith(".googlevideo.com");
+}
+function validateApiBase(raw){
+  var v=String(raw||"").trim();
+  if(!v)return{ok:false,reason:"empty",value:""};
+  var low=v.toLowerCase();
+  if(/(^|[/.@])(youtube\.com|youtu\.be|youtube-nocookie\.com)([/:?#]|$)/.test(low)||low.indexOf("youtube.com/watch")>=0)
+    return{ok:false,reason:"youtube",value:""};
+  if(!/^https:\/\//i.test(v))return{ok:false,reason:"nothttps",value:""};
+  var u;
+  try{u=new URL(v)}catch(e){return{ok:false,reason:"invalid",value:""}}
+  if(u.protocol!=="https:")return{ok:false,reason:"nothttps",value:""};
+  if(isYoutubeHost(u.hostname))return{ok:false,reason:"youtube",value:""};
+  if(!u.hostname||u.hostname.indexOf(".")<0)return{ok:false,reason:"invalid",value:""};
+  if(u.search||u.hash)return{ok:false,reason:"invalid",value:""};
+  return{ok:true,reason:"",value:(u.origin+u.pathname).replace(/\/+$/,"")};
+}
+function normalizeApiBase(raw){
+  var r=validateApiBase(raw);
+  return r.ok?r.value:"";
+}
+function cleanStoredApiBase(){
+  var stored="";
+  try{stored=localStorage.getItem(API_STORAGE_KEY)||""}catch(e){}
+  if(!stored)return "";
+  var r=validateApiBase(stored);
+  if(!r.ok){
+    try{localStorage.removeItem(API_STORAGE_KEY)}catch(e){}
+    return "";
+  }
+  if(r.value!==stored){try{localStorage.setItem(API_STORAGE_KEY,r.value)}catch(e){}}
+  return r.value;
+}
+function apiBase(){
+  return cleanStoredApiBase()||normalizeApiBase(API_BASE);
+}
+/* Status server hanya tiga: "belum", "memeriksa", "tersambung".
+   "tersambung" hanya sesudah GET /health menjawab {ok:true}. */
+var serverState="belum";
+function refreshYtNote(){
+  var note=$("ytNote");
+  note.style.display="";
+  if(serverState==="tersambung")
+    note.innerHTML='<span class="dot ok"></span>Server KlipKu tersambung.';
+  else if(serverState==="memeriksa")
+    note.innerHTML='<span class="dot wait"></span>Memeriksa sambungan server...';
+  else
+    note.innerHTML='<span class="dot"></span>Server KlipKu belum tersambung. Upload file tetap bisa dipakai.';
+  var input=$("apiBaseInput");
+  if(document.activeElement!==input)input.value=apiBase();
+}
+function setServerState(st){serverState=st;refreshYtNote()}
+function checkServerHealth(base,timeoutMs){
+  setServerState("memeriksa");
+  return ytFetchJson(base+"/health",{method:"GET"},timeoutMs||90000).then(function(data){
+    if(data&&data.ok){setServerState("tersambung");return true}
+    setServerState("belum");return false;
+  }).catch(function(err){
+    setServerState("belum");
+    throw err;
+  });
+}
+function parseYoutubeId(url){
+  var m=String(url||"").match(/(?:youtube\.com\/(?:watch\?[^#]*v=|shorts\/|live\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+  return m?m[1]:null;
+}
+function ytSetProgress(pct){
+  var bar=$("ytProgress");
+  if(pct==null){bar.className="progress";return}
+  bar.className="progress show";
+  bar.firstElementChild.style.width=Math.max(0,Math.min(100,pct))+"%";
+}
+function ytStatus(msg,kind){$("ytNote").style.display="none";setStatus($("ytStatus"),msg,kind)}
+function apiStatus(msg,kind){setStatus($("apiStatus"),msg,kind)}
+function refreshYtButton(){
+  var off=state.ytBusy;
+  $("btnYt").disabled=off;
+  $("btnYtClips").disabled=off;
+}
+$("ytRights").addEventListener("change",refreshYtButton);
+$("btnApiSave").addEventListener("click",function(){
+  var r=validateApiBase($("apiBaseInput").value);
+  if(!r.ok){
+    try{localStorage.removeItem(API_STORAGE_KEY)}catch(e){}
+    if(!apiBase())setServerState("belum");else refreshYtNote();
+    apiStatus(r.reason==="youtube"?YT_MSG:
+      "Alamat server harus URL https lengkap, contoh https://klipku-backend.onrender.com. Alamat itu tidak disimpan.","err");
+    return;
+  }
+  try{localStorage.setItem(API_STORAGE_KEY,r.value)}catch(e){}
+  apiStatus("Alamat tersimpan. Memeriksa server, server gratis yang sedang tidur bisa butuh sekitar 1 menit untuk bangun...");
+  checkServerHealth(r.value).then(function(ok){
+    if(ok)apiStatus("Server KlipKu tersambung dan siap dipakai.","ok");
+    else apiStatus("Server menjawab, tetapi bukan server KlipKu. Periksa lagi alamatnya di Pengaturan Pemilik.","err");
+  }).catch(function(err){
+    apiStatus(ytErrorMessage(err,"tes server"),"err");
+  });
+});
+$("btnApiClear").addEventListener("click",function(){
+  try{localStorage.removeItem(API_STORAGE_KEY)}catch(e){}
+  $("apiBaseInput").value="";
+  var base=apiBase();
+  if(base){
+    apiStatus("Alamat tersimpan dihapus. Memeriksa alamat bawaan KlipKu...");
+    checkServerHealth(base).catch(function(){});
+  }else{
+    setServerState("belum");
+    apiStatus("Alamat server dihapus. Server KlipKu belum tersambungkan, upload file tetap bisa dipakai.");
+  }
+});
+function ytSleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function ytFetchJson(url,options,timeoutMs){
+  var ctrl=("AbortController" in window)?new AbortController():null;
+  var timer=null;
+  if(ctrl){
+    options=options||{};options.signal=ctrl.signal;
+    timer=setTimeout(function(){ctrl.abort()},timeoutMs||60000);
+  }
+  return fetch(url,options).then(function(res){
+    if(timer)clearTimeout(timer);
+    return res.text().then(function(text){
+      var data=null;
+      try{data=text?JSON.parse(text):null}catch(e){}
+      if(!res.ok){
+        var detail=(data&&(data.error||data.detail||data.message))||text||("HTTP "+res.status);
+        var err=new Error(String(detail));err.httpStatus=res.status;throw err;
+      }
+      return data;
+    });
+  },function(err){
+    if(timer)clearTimeout(timer);
+    if(err&&err.name==="AbortError"){
+      var e2=new Error("server tidak menjawab dalam batas waktu");e2.timeout=true;throw e2;
+    }
+    throw err;
+  });
+}
+function ytErrorMessage(err,stage,mode){
+  var raw=String((err&&err.message)||err||"").trim();
+  var low=raw.toLowerCase();
+  var msg=null;
+  if(state.ytCancel||low==="dibatalkan")return mode==="clips"
+    ?"Pembuatan klip langsung dibatalkan di halaman ini. Server mungkin masih menyelesaikan pekerjaannya, tetapi hasilnya tidak ditampilkan. Kamu bisa mencoba lagi atau upload file langsung."
+    :"Pengambilan dibatalkan. Video tidak dimasukkan ke alat potong. Kamu bisa mencoba lagi atau upload file langsung.";
+  if(/caption|subtitle|subtitel/.test(low)&&/(tidak|kosong|unavailable|not available|no captions|missing)/.test(low))
+    msg="Caption YouTube tidak tersedia untuk video ini, jadi server tidak bisa membuat subtitle dari caption-nya dan subtitle tidak dikarang. Coba video lain yang punya caption, atau upload file-nya lalu pakai transkripsi Whisper di alat potong browser.";
+  else if(err&&err.timeout)msg="Server KlipKu belum menjawab, kemungkinan masih bangun dari tidur. Tunggu sekitar 1 menit lalu coba lagi, atau upload file video sekarang.";
+  else if(/private|privat/.test(low))msg="Video ini privat, jadi server tidak bisa mengambilnya. Ubah videonya jadi publik atau tidak terdaftar di YouTube Studio, atau unduh dari YouTube Studio lalu upload file-nya di sini.";
+  else if(/sign in|login|age|umur|bot|blocked|diblokir|403|forbidden/.test(low))msg="YouTube memblokir pengambilan video ini dari server (biasanya karena pembatasan umur, wilayah, atau pemeriksaan bot). Jalan keluarnya: unduh video milikmu dari YouTube Studio, lalu upload file-nya di panel bawah.";
+  else if(/too long|duration|30 menit|30 min|durasi|terlalu panjang/.test(low))msg="Video ini terlalu panjang untuk diambil dari link, batasnya 30 menit. Potong dulu videonya jadi bagian yang lebih pendek, atau unduh dari YouTube Studio lalu upload file-nya di sini.";
+  else if(/too large|size|200 ?mb|terlalu besar|413/.test(low))msg="File video ini terlalu besar untuk diambil dari link, batasnya 200 MB. Coba video dengan resolusi lebih kecil, atau unduh dari YouTube Studio lalu upload file-nya di sini.";
+  else if(/live|siaran langsung|stream/.test(low))msg="Siaran live yang sedang berjalan tidak bisa diambil. Tunggu sampai siarannya selesai dan jadi video biasa, atau upload file rekamannya di sini.";
+  else if(/unavailable|not found|tidak ditemukan|404|removed|dihapus/.test(low))msg="Video tidak ditemukan di YouTube, mungkin sudah dihapus atau link-nya salah. Periksa lagi link-nya, atau upload file videonya langsung.";
+  else if(/copyright|hak cipta/.test(low))msg="Video ini diblokir karena hak cipta, jadi tidak bisa diambil dari link. Hanya ambil video milikmu sendiri atau yang kamu punya izin memotongnya.";
+  else if(/rights|izin|permission/.test(low))msg="Server menolak karena pernyataan izin belum diterima. Centang pernyataan \"Video ini milik saya atau saya punya izin memotongnya\", lalu coba lagi.";
+  else if(/failed to fetch|networkerror|load failed|network/.test(low))msg="Server KlipKu belum bisa dihubungi. Kemungkinan server belum dipasang atau sedang bangun dari tidur. Tunggu sekitar 1 menit lalu coba lagi, atau upload file video sekarang.";
+  else if(err&&err.httpStatus===429)msg="Server KlipKu sedang penuh. Tunggu beberapa menit lalu coba lagi, atau upload file video.";
+  else if(err&&err.httpStatus>=500)msg="Server KlipKu sedang bermasalah. Tunggu sebentar lalu coba lagi, atau upload file video.";
+  if(!msg)msg=(mode==="clips"?"Pembuatan klip langsung dari YouTube gagal":"Pengambilan video dari YouTube gagal")+(stage?" saat "+stage:"")+". Coba lagi sebentar lagi, atau unduh video milikmu dari YouTube Studio lalu upload file-nya di panel bawah.";
+  if(raw&&err&&err.httpStatus&&msg.indexOf(raw)<0&&!/failed to fetch|networkerror|load failed/i.test(raw))msg+=" (Pesan server: "+raw+")";
+  return msg;
+}
+function ytJobProgress(job){
+  var p=job?job.progress:null;
+  if(p==null||!isFinite(Number(p)))return null;
+  p=Number(p);
+  if(p<=1)p=p*100;
+  return Math.max(0,Math.min(100,Math.round(p)));
+}
+function ytDownloadFile(base,job){
+  var url=job.file_url?new URL(job.file_url,base+"/").href:(base+"/api/jobs/"+encodeURIComponent(job.job_id||job.id)+"/file");
+  var ctrl=("AbortController" in window)?new AbortController():null;
+  state.ytAbort=ctrl;
+  return fetch(url,ctrl?{signal:ctrl.signal}:undefined).then(function(res){
+    if(!res.ok){
+      return res.text().then(function(text){
+        var data=null;try{data=JSON.parse(text)}catch(e){}
+        var err=new Error(String((data&&(data.error||data.detail||data.message))||text||("HTTP "+res.status)));
+        err.httpStatus=res.status;throw err;
+      });
+    }
+    var total=Number(res.headers.get("content-length"))||Number(job.size_bytes)||0;
+    if(!res.body||!res.body.getReader)return res.blob();
+    var reader=res.body.getReader(),chunks=[],received=0;
+    var pump=function(){
+      return reader.read().then(function(r){
+        if(r.done)return new Blob(chunks,{type:"video/mp4"});
+        chunks.push(r.value);received+=r.value.length;
+        if(total>0){
+          var pct=Math.round(received/total*100);
+          ytSetProgress(pct);
+          ytStatus("Video selesai diambil server. Mengunduhnya ke perangkat kamu: "+pct+"% ("+fmtSize(received)+" dari "+fmtSize(total)+"). Jangan tutup halaman ini.");
+        }else{
+          ytStatus("Video selesai diambil server. Mengunduhnya ke perangkat kamu: "+fmtSize(received)+" terunduh. Jangan tutup halaman ini.");
+        }
+        return pump();
+      });
+    };
+    return pump();
+  });
+}
+function ytSetBusy(busy,mode){
+  state.ytBusy=busy;
+  if(mode)state.ytMode=mode;
+  $("ytLink").disabled=busy;
+  $("ytRights").disabled=busy;
+  $("btnYtCancel").className="btn ghost"+(busy?" show":"");
+  $("btnYtClips").textContent=(busy&&state.ytMode==="clips")?"Membuat Klip Langsung...":"Buat Klip Langsung";
+  $("btnYt").textContent=(busy&&state.ytMode==="full")?"Mengambil video penuh...":"Ambil video penuh ke alat potong";
+  refreshYtButton();
+}
+$("btnYtCancel").addEventListener("click",function(){
+  state.ytCancel=true;
+  if(state.ytAbort)try{state.ytAbort.abort()}catch(e){}
+  ytStatus("Membatalkan. Halaman ini berhenti menunggu hasil dari server...");
+});
+$("btnYt").addEventListener("click",function(){
+  if(state.ytBusy)return;
+  var url=$("ytLink").value.trim();
+  if(!parseYoutubeId(url)){
+    ytStatus("Tempel dulu link YouTube yang benar, contoh https://www.youtube.com/watch?v=xxxx atau link Shorts.","err");
+    $("ytLink").focus();
+    return;
+  }
+  if(!$("ytRights").checked){
+    ytStatus("Centang dulu: video ini milik saya atau saya punya izin memotongnya.","err");
+    $("ytRights").focus();
+    return;
+  }
+  var base=apiBase();
+  if(!base){
+    setServerState("belum");
+    ytStatus("Server KlipKu belum tersambung, jadi link YouTube belum bisa diproses. Upload file video saja dulu, itu tetap bisa dipakai sekarang.","err");
+    return;
+  }
+  state.ytCancel=false;state.ytAbort=null;
+  ytSetBusy(true,"full");
+  ytSetProgress(3);
+  ytStatus("Menghubungi server KlipKu. Server gratis bisa tidur saat lama tidak dipakai, bangunnya sekitar 1 menit, jadi tahap ini bisa terasa lama. Jangan tutup halaman ini.");
+  var jobId=null,started=Date.now();
+  checkServerHealth(base).then(function(ok){
+    if(state.ytCancel)throw new Error("dibatalkan");
+    if(!ok)throw new Error("balasan health server tidak sesuai kontrak KlipKu");
+    ytSetProgress(8);
+    ytStatus("Server menjawab. Mengirim link videomu...");
+    return ytFetchJson(base+"/api/youtube",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({url:url,rights:true})
+    },90000);
+  }).then(function(data){
+    if(state.ytCancel)throw new Error("dibatalkan");
+    jobId=data&&(data.job_id||data.id);
+    if(!jobId)throw new Error("server tidak memberi nomor pekerjaan (job_id)");
+    ytSetProgress(12);
+    ytStatus("Link diterima server, video masuk antrean pengambilan. Menunggu server mulai mengunduh...");
+    var poll=function(){
+      if(state.ytCancel)throw new Error("dibatalkan");
+      if(Date.now()-started>15*60*1000)throw new Error("pengambilan melewati 15 menit, server kemungkinan macet");
+      return ytFetchJson(base+"/api/jobs/"+encodeURIComponent(jobId),{method:"GET"},60000).then(function(job){
+        if(state.ytCancel)throw new Error("dibatalkan");
+        job=job||{};job.job_id=jobId;
+        var pct=ytJobProgress(job);
+        var title=job.title?(" \""+job.title+"\""):"";
+        var dur=job.duration_seconds?(" ("+fmt(job.duration_seconds)+")"):"";
+        if(job.status==="ready")return job;
+        if(job.status==="error")throw new Error(job.error||"server gagal mengambil video ini");
+        if(job.status==="downloading"){
+          ytSetProgress(pct==null?20:12+pct*0.68);
+          ytStatus("Server sedang mengunduh video"+title+dur+(pct==null?"...":": "+pct+"%.")+" Sesudah selesai, videonya otomatis turun ke perangkat kamu dan masuk alat potong.");
+        }else{
+          ytSetProgress(pct==null?12:12+pct*0.68);
+          ytStatus("Video"+title+dur+" masih antre di server pengambil"+(pct==null?"...":": "+pct+"%.")+" Server gratis melayani bergantian, tunggu sebentar lagi.");
+        }
+        return ytSleep(2000).then(poll);
+      },function(err){
+        if(state.ytCancel)throw new Error("dibatalkan");
+        /* sekali gagal jaringan saat polling belum berarti pekerjaan gagal */
+        if(err&&!err.httpStatus&&Date.now()-started<15*60*1000){
+          ytStatus("Sambungan ke server pengambil sempat putus, mencoba lagi. Pekerjaan pengambilanmu di server tidak dibatalkan.");
+          return ytSleep(3000).then(poll);
+        }
+        throw err;
+      });
+    };
+    return poll();
+  }).then(function(job){
+    if(state.ytCancel)throw new Error("dibatalkan");
+    ytSetProgress(82);
+    ytStatus("Video"+(job.title?(" \""+job.title+"\""):"")+" selesai diambil server"+(job.size_bytes?(" ("+fmtSize(job.size_bytes)+")"):"")+". Mengunduhnya ke perangkat kamu...");
+    return ytDownloadFile(base,job).then(function(blob){
+      return {job:job,blob:blob};
+    });
+  }).then(function(result){
+    if(state.ytCancel)throw new Error("dibatalkan");
+    var job=result.job,blob=result.blob;
+    if(!blob||!blob.size)throw new Error("file video dari server kosong");
+    var name=job.filename||((job.title?cleanName(job.title):"video-youtube")+".mp4");
+    if(!/\.(mp4|webm|mov)$/i.test(name))name+=".mp4";
+    var file;
+    try{file=new File([blob],name,{type:blob.type||"video/mp4"})}
+    catch(e){file=blob;file.name=name}
+    loadFile(file,{source:"youtube",topic:job.title||""});
+    ytSetProgress(100);
+    ytStatus("Berhasil. Video"+(job.title?(" \""+job.title+"\""):"")+" ("+fmtSize(blob.size)+") sudah masuk alat potong yang sama seperti upload file. Atur durasi dan format di bawah, lalu tekan Potong Otomatis. Watermark dan kuota Gratis tetap berlaku seperti biasa.","ok");
+    toast("Video YouTube masuk. Tekan Potong Otomatis.");
+    setTimeout(function(){ytSetProgress(null)},900);
+  }).catch(function(err){
+    ytSetProgress(null);
+    if(state.ytCancel||String((err&&err.message)||err)==="dibatalkan"||(err&&err.name==="AbortError")){
+      ytStatus("Pengambilan dibatalkan. Video tidak dimasukkan ke alat potong. Kamu bisa mencoba lagi atau upload file langsung di panel bawah.");
+    }else{
+      ytStatus(ytErrorMessage(err),"err");
+    }
+  }).then(function(){
+    ytSetBusy(false);
+  });
+});
+
+/* ---------- Langsung Jadi Klip dari YouTube (alur utama) ----------
+   Kontrak backend:
+   POST {API}/api/youtube/clips {url,rights,clip_seconds,max_clips,format} -> 202 {job_id,status}
+   GET  {API}/api/clip-jobs/{job_id} -> {status,progress,stage,title,duration_seconds,clips[],error}
+   GET  {API}{file_url} -> MP4 klip hasil (watermark Gratis sudah dibakar server) */
+function parseHashtags(text){
+  var out=[],seen={};
+  String(text||"").split(/[\s,]+/).forEach(function(t){
+    t=t.trim();if(!t)return;
+    if(t.charAt(0)!=="#")t="#"+t.replace(/^#+/,"");
+    var key=t.toLowerCase();
+    if(t.length>1&&!seen[key]){seen[key]=1;out.push(t)}
+  });
+  return out;
+}
+function hashtagsOf(clip){
+  if(clip.hashtags&&clip.hashtags.length)return parseHashtags(clip.hashtags.join(" "));
+  var found=String(clip.caption||"").match(/#[\p{L}\p{N}_]+/gu);
+  return found?parseHashtags(found.join(" ")):[];
+}
+function copyCaptionText(c){
+  var cap=String(c.caption||"").trim();
+  var tags=hashtagsOf(c).filter(function(t){return cap.toLowerCase().indexOf(t.toLowerCase())<0});
+  return cap+(tags.length?((cap?"\n\n":"")+tags.join(" ")):"");
+}
+function clipStageText(job){
+  if(job&&job.stage)return String(job.stage);
+  var st=job?job.status:"";
+  if(st==="queued")return "Antre di server";
+  if(st==="analyzing")return "Menganalisis omongan";
+  if(st==="rendering")return "Merender klip";
+  if(st==="ready")return "Klip selesai";
+  return "Memproses di server";
+}
+function applyServerClips(job,base,format){
+  var raw=(job&&job.clips)||[];
+  if(!raw.length)throw new Error("server selesai tanpa klip hasil");
+  state.clips=raw.map(function(c,i){
+    var start=Number(c.start_seconds),end=Number(c.end_seconds);
+    if(!isFinite(start))start=0;
+    if(!isFinite(end)||end<=start)end=start+Number(radio("durasi")||30);
+    var clip={
+      server:true,format:format,
+      start:start,end:end,
+      score:Math.max(0,Math.min(100,Math.round(Number(c.score)||0))),
+      reason:Array.isArray(c.reason)?c.reason.join(", "):String(c.reason||""),
+      title:String(c.title||"").trim()||("Klip "+(i+1)),
+      caption:String(c.caption||""),
+      subtitle:String(c.subtitle_text||""),
+      hashtags:[],
+      fileUrl:c.file_url?new URL(c.file_url,base+"/").href:"",
+      filename:String(c.filename||("klipku-klip-"+(i+1)+".mp4")),
+      sizeBytes:Number(c.size_bytes)||0,
+      counted:false,downloaded:false,cues:[],thumb:null,downloadUrl:null
+    };
+    clip.hashtags=Array.isArray(c.hashtags)&&c.hashtags.length
+      ?parseHashtags(c.hashtags.join(" "))
+      :hashtagsOf(clip);
+    return clip;
+  });
+  state.active=-1;state.playUntil=null;
+  renderClips();
+  var emptySub=state.clips.filter(function(c){return !c.subtitle.trim()}).length;
+  var msg="Selesai, "+state.clips.length+" klip jadi. Salin caption-nya, lalu unduh di kartu klip di bawah.";
+  if(emptySub===state.clips.length)
+    msg+=" Subtitle kosong karena caption YouTube tidak tersedia, bisa diisi manual di kartu klip.";
+  else if(emptySub>0)
+    msg+=" "+emptySub+" klip subtitlenya kosong, bisa diisi manual.";
+  if(job.error)msg+=" Catatan server: "+job.error;
+  ytStatus(msg,"ok");
+  toast(state.clips.length+" klip langsung jadi. Periksa kartunya di bawah.");
+  $("hasil").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function downloadServerClip(i){
+  var c=state.clips[i];
+  if(!c||!c.server)return Promise.resolve(false);
+  if(!c.fileUrl){ytStatus("Server tidak memberi alamat file untuk klip "+(i+1)+". Buat klip langsung lagi, atau upload file videonya.","err");return Promise.resolve(false)}
+  if(!c.counted&&sisaKuota()<=0){
+    ytStatus("Kuota unduhan Gratis hari ini sudah habis (3 klip). Kuota kembali penuh besok. Paket Pro Rp29.000 per bulan tanpa watermark dan tanpa batas harian belum dibuka pembayarannya, jadi belum bisa dibeli dari halaman ini.","err");
+    $("harga").scrollIntoView({behavior:"smooth",block:"start"});
+    return Promise.resolve(false);
+  }
+  var prog=$("prog-"+i);
+  if(prog){prog.className="progress show";prog.firstElementChild.style.width="0%"}
+  ytStatus("Mengunduh klip "+(i+1)+(c.sizeBytes?(" ("+fmtSize(c.sizeBytes)+")"):"")+" dari server. Ini hanya file klip jadinya, bukan video penuh.");
+  var ctrl=("AbortController" in window)?new AbortController():null;
+  state.ytAbort=ctrl;
+  return fetch(c.fileUrl,ctrl?{signal:ctrl.signal}:undefined).then(function(res){
+    if(!res.ok){
+      return res.text().then(function(text){
+        var data=null;try{data=JSON.parse(text)}catch(e){}
+        var err=new Error(String((data&&(data.error||data.detail||data.message))||text||("HTTP "+res.status)));
+        err.httpStatus=res.status;throw err;
+      });
+    }
+    var total=Number(res.headers.get("content-length"))||c.sizeBytes||0;
+    if(!res.body||!res.body.getReader)return res.blob();
+    var reader=res.body.getReader(),chunks=[],received=0;
+    var pump=function(){
+      return reader.read().then(function(r){
+        if(r.done)return new Blob(chunks,{type:"video/mp4"});
+        chunks.push(r.value);received+=r.value.length;
+        if(prog&&total>0)prog.firstElementChild.style.width=Math.round(received/total*100)+"%";
+        return pump();
+      });
+    };
+    return pump();
+  }).then(function(blob){
+    if(!blob||!blob.size)throw new Error("file klip dari server kosong");
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement("a");
+    a.href=url;a.download=c.filename||("klipku-klip-"+(i+1)+".mp4");
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url)},8000);
+    if(!c.counted){c.counted=true;catatUnduhan()}
+    c.downloaded=true;
+    if(prog)prog.className="progress";
+    renderClips();
+    ytStatus("Klip "+(i+1)+" terunduh ("+fmtSize(blob.size)+", MP4, watermark KlipKu). Sisa kuota unduhan Gratis hari ini: "+sisaKuota()+" dari "+KUOTA_GRATIS+". Unduh ulang klip yang sama tidak mengurangi kuota lagi. Jangan lupa salin caption+hashtag-nya dari kartu klip.","ok");
+    toast("Klip "+(i+1)+" terunduh. Salin caption-nya ya.");
+    return true;
+  }).catch(function(err){
+    if(prog)prog.className="progress";
+    if(err&&err.name==="AbortError")ytStatus("Unduhan klip "+(i+1)+" dibatalkan. Kuota tidak berkurang.","err");
+    else ytStatus("Unduh klip "+(i+1)+" gagal: "+String((err&&err.message)||err)+". Kuota tidak berkurang. Coba lagi sebentar lagi; bila file klip di server sudah terhapus, ketuk Buat Klip Langsung lagi.","err");
+    return false;
+  });
+}
+$("btnYtClips").addEventListener("click",function(){
+  if(state.ytBusy)return;
+  var url=$("ytLink").value.trim();
+  if(!parseYoutubeId(url)){
+    ytStatus("Tempel dulu link YouTube yang benar, contoh https://www.youtube.com/watch?v=xxxx atau link Shorts.","err");
+    $("ytLink").focus();
+    return;
+  }
+  if(!$("ytRights").checked){
+    ytStatus("Centang dulu: video ini milik saya atau saya punya izin memotongnya.","err");
+    $("ytRights").focus();
+    return;
+  }
+  var base=apiBase();
+  if(!base){
+    setServerState("belum");
+    ytStatus("Server KlipKu belum tersambung, jadi link YouTube belum bisa diproses. Upload file video saja dulu, itu tetap bisa dipakai sekarang.","err");
+    return;
+  }
+  var clipSeconds=Number(radio("durasi")||30);
+  var maxClips=Number(radio("jumlah")||5);
+  var format=radio("format")||"9:16";
+  state.ytCancel=false;state.ytAbort=null;
+  ytSetBusy(true,"clips");
+  ytSetProgress(3);
+  ytStatus("Menghubungi server KlipKu. Server gratis bisa tidur saat lama tidak dipakai, bangunnya sekitar 1 menit, jadi tahap ini bisa terasa lama. Kamu tidak mengunduh video penuh, cukup tunggu di halaman ini.");
+  var jobId=null,started=Date.now();
+  checkServerHealth(base).then(function(ok){
+    if(state.ytCancel)throw new Error("dibatalkan");
+    if(!ok)throw new Error("balasan health server tidak sesuai kontrak KlipKu");
+    ytSetProgress(8);
+    ytStatus("Server menjawab. Membuat klipmu, tunggu di halaman ini.");
+    return ytFetchJson(base+"/api/youtube/clips",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({url:url,rights:true,clip_seconds:clipSeconds,max_clips:maxClips,format:format})
+    },90000);
+  }).then(function(data){
+    if(state.ytCancel)throw new Error("dibatalkan");
+    jobId=data&&(data.job_id||data.id);
+    if(!jobId)throw new Error("server tidak memberi nomor pekerjaan (job_id)");
+    ytSetProgress(12);
+    ytStatus("Link diterima server. Pekerjaan membuat "+maxClips+" klip "+clipSeconds+" detik format "+format+" masuk antrean...");
+    var poll=function(){
+      if(state.ytCancel)throw new Error("dibatalkan");
+      if(Date.now()-started>20*60*1000)throw new Error("pembuatan klip melewati 20 menit, server kemungkinan macet");
+      return ytFetchJson(base+"/api/clip-jobs/"+encodeURIComponent(jobId),{method:"GET"},60000).then(function(job){
+        if(state.ytCancel)throw new Error("dibatalkan");
+        job=job||{};
+        if(job.status==="ready")return job;
+        if(job.status==="error")throw new Error(job.error||"server gagal membuat klip dari video ini");
+        var pct=ytJobProgress(job);
+        var fallback=job.status==="rendering"?65:(job.status==="analyzing"?35:15);
+        ytSetProgress(pct==null?fallback:Math.max(12,Math.min(97,pct)));
+        ytStatus(clipStageText(job)+(pct==null?"...":": "+pct+"%")+". Jangan tutup halaman ini.");
+        return ytSleep(2500).then(poll);
+      },function(err){
+        if(state.ytCancel)throw new Error("dibatalkan");
+        if(err&&!err.httpStatus&&Date.now()-started<20*60*1000){
+          ytStatus("Sambungan ke server KlipKu sempat putus, mencoba lagi. Pekerjaan pembuatan klipmu di server tidak dibatalkan.");
+          return ytSleep(3000).then(poll);
+        }
+        throw err;
+      });
+    };
+    return poll();
+  }).then(function(job){
+    if(state.ytCancel)throw new Error("dibatalkan");
+    ytSetProgress(100);
+    applyServerClips(job,base,format);
+    setTimeout(function(){ytSetProgress(null)},900);
+  }).catch(function(err){
+    ytSetProgress(null);
+    if(state.ytCancel||String((err&&err.message)||err)==="dibatalkan"||(err&&err.name==="AbortError")){
+      ytStatus(ytErrorMessage(new Error("dibatalkan"),null,"clips"));
+    }else{
+      ytStatus(ytErrorMessage(err,null,"clips"),"err");
+    }
+  }).then(function(){
+    ytSetBusy(false);
+  });
+});
+cleanStoredApiBase();
+refreshYtNote();
+refreshYtButton();
+if(apiBase())checkServerHealth(apiBase()).catch(function(){});
+
+/* ---------- Deteksi wajah untuk crop ---------- */
+var faceDetectorPromise=null;
+function getFaceDetector(){
+  if(faceDetectorPromise)return faceDetectorPromise;
+  faceDetectorPromise=new Promise(function(resolve){
+    if(window.FaceDetector){
+      try{resolve({kind:"native",det:new window.FaceDetector({fastMode:true,maxDetectedFaces:3})});return}catch(e){}
+    }
+    loadScriptOnce("https://cdn.jsdelivr.net/npm/@mediapipe/face_detection@0.4.1646425229/face_detection.js").then(function(){
+      if(!window.FaceDetection){resolve(null);return}
+      var fd=new window.FaceDetection({locateFile:function(file){
+        return "https://cdn.jsdelivr.net/npm/@mediapipe/face_detection@0.4.1646425229/"+file;
+      }});
+      fd.setOptions({model:"short",minDetectionConfidence:0.5});
+      var pending=null;
+      fd.onResults(function(res){
+        if(!pending)return;
+        var cb=pending;pending=null;
+        var dets=(res&&res.detections)||[];
+        if(!dets.length){cb(null);return}
+        var best=dets[0],bestArea=0;
+        dets.forEach(function(d){
+          var b=d.boundingBox;if(!b)return;
+          var area=b.width*b.height;
+          if(area>bestArea){bestArea=area;best=d}
+        });
+        cb(best&&best.boundingBox?best.boundingBox.xCenter:null);
+      });
+      var inFlight=false;
+      resolve({kind:"mediapipe",detect:function(img){
+        if(inFlight)return Promise.resolve(null);
+        inFlight=true;
+        return new Promise(function(res2){
+          var timer=setTimeout(function(){pending=null;inFlight=false;res2(null)},2500);
+          pending=function(x){clearTimeout(timer);inFlight=false;res2(x)};
+          try{fd.send({image:img}).catch(function(){clearTimeout(timer);pending=null;inFlight=false;res2(null)})}
+          catch(e){clearTimeout(timer);pending=null;inFlight=false;res2(null)}
+        });
+      }});
+    }).catch(function(){resolve(null)});
+  });
+  return faceDetectorPromise;
+}
+function detectFaceX(){
+  return getFaceDetector().then(function(det){
+    if(!det)return null;
+    if(det.kind==="native"){
+      return det.det.detect(video).then(function(faces){
+        if(!faces||!faces.length||!video.videoWidth)return null;
+        var best=faces[0],bestArea=0;
+        faces.forEach(function(f){
+          var area=f.boundingBox.width*f.boundingBox.height;
+          if(area>bestArea){bestArea=area;best=f}
+        });
+        return (best.boundingBox.x+best.boundingBox.width/2)/video.videoWidth;
+      }).catch(function(){return null});
+    }
+    return det.detect(video);
+  });
+}
+function cropTargetX(){
+  var mode=radio("crop");
+  if(mode==="kiri")return 0;
+  if(mode==="kanan")return 1;
+  if(mode==="geser")return parseInt($("cropGeser").value,10)/100;
+  if(mode==="wajah")return state.cropTarget;
+  return 0.5;
+}
+function startFaceTracking(){
+  stopFaceTracking();
+  if(radio("crop")!=="wajah")return;
+  var tick=function(){
+    if(!state.exporting&&video.paused)return;
+    detectFaceX().then(function(x){
+      if(x!=null&&isFinite(x))state.cropTarget=Math.max(0,Math.min(1,x));
+    });
+  };
+  tick();
+  state.faceTimer=setInterval(tick,700);
+}
+function stopFaceTracking(){
+  if(state.faceTimer){clearInterval(state.faceTimer);state.faceTimer=null}
+}
+
+
+/* ---------- Judul, caption, subtitle ---------- */
+var hookTemplates=[
+  "Bagian Paling Seru dari {T}",
+  "{T}: Momen yang Sayang Dilewatkan",
+  "Tonton Sampai Habis, {T}",
+  "Detik Paling Menarik di {T}",
+  "{T} dalam {D} Detik",
+  "Potongan Terbaik: {T}",
+  "Bagian Ini yang Paling Ramai, {T}",
+  "{T}, Bagian yang Banyak Dicari"
+];
+var hookLines=[
+  "Bagian paling seru, tonton sampai habis",
+  "Momen ini sayang kalau dilewatkan",
+  "Perhatikan bagian ini baik-baik",
+  "Ini detik paling menariknya",
+  "Tonton sampai akhir, ada lanjutannya",
+  "Potongan terbaik dari video lengkapnya",
+  "Bagian ini yang paling ramai",
+  "Simpan dulu, tonton sampai selesai"
+];
+function topicText(){
+  var t=$("topik").value.trim();
+  if(t)return t;
+  if(state.file)return cleanName(state.file.name)||"Video Ini";
+  return "Video Ini";
+}
+function hashtags(){
+  var raw=$("kataKunci").value.split(",").map(function(s){return s.trim()}).filter(Boolean);
+  var tags=raw.map(function(s){return "#"+s.replace(/[^a-zA-Z0-9 ]/g,"").split(" ").map(function(w){return w.charAt(0).toUpperCase()+w.slice(1)}).join("")});
+  ["#Shorts","#KlipVideo","#VideoPendek"].forEach(function(t){if(tags.indexOf(t)<0)tags.push(t)});
+  return tags.join(" ");
+}
+function makeTitle(i,clipDur){
+  var t=topicText();
+  t=t.charAt(0).toUpperCase()+t.slice(1);
+  return hookTemplates[i%hookTemplates.length].replace("{T}",t).replace("{D}",Math.round(clipDur));
+}
+function makeCaption(title){
+  return title+"\n\nPotongan momen terbaik dari video lengkapnya. Tonton sampai habis, lalu tulis pendapatmu di komentar.\n\n"+hashtags();
+}
+function subtitleFromTranscript(clip){
+  var text=$("transkrip").value.trim();
+  if(!text)return null;
+  var sentences=text.replace(/\s+/g," ").match(/[^.!?]+[.!?]?/g)||[text];
+  sentences=sentences.map(function(s){return s.trim()}).filter(Boolean);
+  var a=Math.floor(clip.start/state.duration*sentences.length);
+  var b=Math.max(a+1,Math.ceil(clip.end/state.duration*sentences.length));
+  var words=sentences.slice(a,b).join(" ").split(" ").filter(Boolean);
+  var lines=[];
+  for(var i=0;i<words.length;i+=7)lines.push(words.slice(i,i+7).join(" "));
+  return lines.length?lines:null;
+}
+
+/* ---------- Potong otomatis ---------- */
+btnPotong.addEventListener("click",function(){
+  if(!state.file||state.exporting||state.transcribing)return;
+  var clipDur=parseInt(radio("durasi"),10),maxClips=parseInt(radio("jumlah"),10);
+  btnPotong.disabled=true;btnPotong.textContent="Mencari Momen Terbaik...";
+  progressMain.className="progress show";progressMain.firstElementChild.style.width="15%";
+  var finish=function(moments,note){
+    progressMain.firstElementChild.style.width="100%";
+    state.clips=moments.map(function(m,i){
+      var fromText=titleFromTranscript(m,i);
+      var title=fromText||makeTitle(i,m.end-m.start);
+      var cues=cuesForClip(m);
+      var sub=cues.length?null:subtitleFromTranscript(m);
+      var sg=bestSentenceIn(m);
+      return{start:m.start,end:m.end,score:m.score,reasons:m.reasons||["Energi suara"],
+        quote:sg?sg.text:null,title:title,
+        caption:fromText?captionFromTranscript(m,title):makeCaption(title),
+        cues:cues,
+        subtitle:cues.length?cues.map(function(q){return q.text}).join("\n"):(sub?sub.join("\n"):hookLines[i%hookLines.length]),
+        thumb:null,downloadUrl:null,fromTranscript:!!(cues.length||sub)};
+    });
+    state.active=state.clips.length?0:-1;
+    renderClips();drawWave();makeThumbs();
+    btnPotong.disabled=false;
+    btnPotong.innerHTML="Potong Otomatis Lagi";
+    setTimeout(function(){progressMain.className="progress"},600);
+    setStatus(statusMain,note,"ok");
+    $("hasil").scrollIntoView({behavior:"smooth",block:"start"});
+  };
+  var analyze=function(){
+    progressMain.firstElementChild.style.width="55%";
+    setStatus(statusMain,state.words.length
+      ?"Menilai momen dari isi omongan, energi suara, dan perubahan adegan..."
+      :"Membaca energi suara video. Video panjang butuh waktu lebih lama, jangan tutup halaman ini.");
+    return ensureAudio().then(function(peaks){
+      return detectScenes().then(function(){
+        var moments=pickMomentsSmart(peaks,clipDur,maxClips);
+        var note=state.words.length
+          ?"Ketemu "+moments.length+" klip. Momen dipilih dari isi omongan plus energi suara, alasannya tertulis di tiap kartu. Judul, caption, dan subtitle sinkron diambil dari transkrip momen itu, periksa lagi sebelum upload."
+          :"Ketemu "+moments.length+" klip dari energi suara dan perubahan adegan, tanpa transkripsi. Untuk momen dari isi omongan dan subtitle sinkron, nyalakan transkripsi dulu atau tempel transkrip, lalu potong lagi.";
+        finish(moments,note);
+      });
+    }).catch(function(){
+      state.peaks=null;
+      var moments=pickEven(clipDur,maxClips);
+      moments.forEach(function(m){m.reasons=["Dibagi rata, suara tidak terbaca"]});
+      finish(moments,"Suara video ini tidak bisa dibaca browser, jadi klip dibagi rata dari awal sampai akhir video. Geser detik mulai dan selesai di kartu klip untuk memilih momen yang tepat.");
+    });
+  };
+  if($("autoTranskrip").checked&&!state.words.length){
+    setStatus(statusMain,"Langkah 1: transkripsi ucapan dari file video. Langkah 2: memilih momen dari isi omongan.");
+    transcribeFromFile().then(function(){return analyze()},function(){return analyze()});
+  }else analyze();
+});
+
+/* ---------- Timeline ---------- */
+function drawWave(){
+  var ctx=wave.getContext("2d"),W=wave.width,H=wave.height;
+  ctx.clearRect(0,0,W,H);ctx.fillStyle="#1e1f23";ctx.fillRect(0,0,W,H);
+  if(state.peaks&&state.peaks.length){
+    var max=Math.max.apply(null,state.peaks)||1,bars=180,bw=W/bars;
+    for(var i=0;i<bars;i++){
+      var idx=Math.floor(i/bars*state.peaks.length),v=state.peaks[idx]/max;
+      var h=Math.max(4,v*(H-24));
+      ctx.fillStyle="#5a5b62";ctx.fillRect(i*bw+1,(H-h)/2,Math.max(1,bw-2),h);
+    }
+    $("waveCap").textContent="Batang tinggi = suara ramai. Kotak kuning = klip terpilih dari isi omongan dan energi suara.";
+  }else{
+    ctx.fillStyle="#3a3b41";
+    for(var x=8;x<W-8;x+=14)ctx.fillRect(x,H/2-2,8,4);
+    if(state.duration)$("waveCap").textContent="Ketuk untuk melompat ke detik tertentu.";
+  }
+  if(state.duration){
+    state.clips.forEach(function(c,i){
+      var x=c.start/state.duration*W,w=(c.end-c.start)/state.duration*W;
+      ctx.fillStyle=i===state.active?"rgba(245,179,1,.28)":"rgba(245,179,1,.14)";
+      ctx.fillRect(x,4,w,H-8);
+      ctx.strokeStyle="#f5b301";ctx.lineWidth=2;ctx.strokeRect(x+1,5,Math.max(4,w-2),H-10);
+      ctx.fillStyle="#f5b301";ctx.font="700 20px 'IBM Plex Mono',monospace";
+      ctx.fillText(String(i+1),x+7,28);
+    });
+    if(video.currentTime>0){
+      var px=video.currentTime/state.duration*W;
+      ctx.fillStyle="#f4f2ec";ctx.fillRect(px-1,0,3,H);
+    }
+  }
+}
+wave.addEventListener("click",function(e){
+  if(!state.duration)return;
+  var r=wave.getBoundingClientRect();
+  video.currentTime=(e.clientX-r.left)/r.width*state.duration;
+  drawWave();
+});
+
+/* ---------- Kartu klip ---------- */
+function renderClips(){
+  grid.innerHTML="";
+  hasilKosong.style.display=state.clips.length?"none":"block";
+  $("btnUnduhSemua").disabled=!state.clips.length||state.exporting;
+  $("hasilSub").textContent=state.clips.length?
+    state.clips.length+" klip siap. Salin caption-nya, lalu unduh.":
+    "Hasil klip muncul di sini.";
+  state.clips.forEach(function(c,i){
+    var card=document.createElement("article");
+    card.className="card"+(i===state.active?" active":"");
+    var isServer=!!c.server;
+    var badges='<span class="badge">Klip '+(i+1)+'</span><span class="score">Skor momen '+c.score+'</span>'+
+      '<span class="time mono">'+fmt(c.start)+' - '+fmt(c.end)+' &middot; '+Math.round(c.end-c.start)+' detik</span>';
+    var thumbHtml;
+    if(isServer){
+      var thCls=c.format==="9:16"?" fmt916":(c.format==="1:1"?" fmt11":"");
+      thumbHtml='<div class="thumb server'+thCls+'">'+
+        (c.fileUrl?'<video controls playsinline preload="metadata" src="'+esc(c.fileUrl)+'" aria-label="Pratinjau klip '+(i+1)+'"></video>':'')+
+        badges+'</div>';
+    }else{
+      thumbHtml='<div class="thumb">'+(c.thumb?'<img alt="Cuplikan gambar klip '+(i+1)+'" src="'+c.thumb+'">':'')+badges+'</div>';
+    }
+    var tags=hashtagsOf(c);
+    var bodyHtml=
+      ((c.reasons&&c.reasons.length)?'<div class="reasons" aria-label="Alasan momen dipilih">'+c.reasons.map(function(r){return '<span>'+esc(r)+'</span>'}).join("")+'</div>':'')+
+      (isServer&&c.reason?'<p class="clipmeta">'+esc(c.reason)+'</p>':'')+
+      
+      '<div><label for="judul-'+i+'">Judul</label><input type="text" id="judul-'+i+'" value="'+esc(c.title)+'"></div>'+
+      '<div><label for="sub-'+i+'">Subtitle'+(isServer?'':' (satu baris tampil bergantian)')+'</label><textarea id="sub-'+i+'" rows="3"'+(isServer&&!c.subtitle.trim()?' placeholder="Subtitle kosong: caption YouTube tidak tersedia untuk bagian ini, jadi tidak dikarang. Isi manual di sini bila mau."':'')+'>'+esc(c.subtitle)+'</textarea></div>'+
+      '<div><label for="cap-'+i+'">Caption</label><textarea id="cap-'+i+'" rows="4">'+esc(c.caption)+'</textarea></div>'+
+      '<div><label for="tagsinput-'+i+'">Hashtag</label><input type="text" id="tagsinput-'+i+'" value="'+esc(tags.join(" "))+'" placeholder="#shorts #viral">'+
+      '<div class="hashtags" id="tags-'+i+'" style="margin-top:8px" aria-label="Hashtag klip '+(i+1)+'">'+tags.map(function(t){return '<span>'+esc(t)+'</span>'}).join("")+'</div></div>';
+    if(isServer){
+      bodyHtml+=
+        '<p class="clipmeta">'+'MP4'+(c.sizeBytes?' &middot; '+fmtSize(c.sizeBytes):'')+''+(c.downloaded?' &middot; sudah diunduh':'')+'</p>'+
+        '<div class="progress" id="prog-'+i+'"><i></i></div>'+
+        '<div class="actions">'+
+          '<button class="btn" type="button" data-act="copy">Salin Caption</button>'+
+          '<button class="btn primary" type="button" data-act="downloadserver">Unduh Klip</button>'+
+        '</div>'+
+        '<div class="actions">'+
+          '<button class="btn ghost" type="button" data-act="copytitle">Salin Judul</button>'+
+          '<button class="btn ghost" type="button" data-act="srt">Subtitle .srt</button>'+
+        '</div>';
+    }else{
+      bodyHtml+=
+        '<div class="trimrow">'+
+          '<div><label for="mulai-'+i+'">Mulai (detik)</label><input type="number" id="mulai-'+i+'" min="0" step="0.5" value="'+c.start.toFixed(1)+'"></div>'+
+          '<div><label for="selesai-'+i+'">Selesai (detik)</label><input type="number" id="selesai-'+i+'" min="0" step="0.5" value="'+c.end.toFixed(1)+'"></div>'+
+        '</div>'+
+        '<div class="progress" id="prog-'+i+'"><i></i></div>'+
+        '<a class="dl" id="dl-'+i+'" href="#" download>Unduh Hasil Klip '+(i+1)+'</a>'+
+        '<div class="actions">'+
+          '<button class="btn" type="button" data-act="play">Tonton Klip</button>'+
+          '<button class="btn" type="button" data-act="copytitle">Salin Judul</button>'+
+        '</div>'+
+        '<div class="actions">'+
+          '<button class="btn" type="button" data-act="copy">Salin Caption + Hashtag</button>'+
+          '<button class="btn" type="button" data-act="srt">Subtitle .srt</button>'+
+        '</div>'+
+        '<div class="actions">'+
+          '<button class="btn primary" type="button" data-act="export">Unduh Klip</button>'+
+          '<button class="btn" type="button" data-act="regen">Judul Lain</button>'+
+        '</div>';
+    }
+    card.innerHTML=thumbHtml+'<div class="cardbody">'+bodyHtml+'</div>';
+    grid.appendChild(card);
+    var sync=function(){
+      c.title=card.querySelector("#judul-"+i).value;
+      var subEl=card.querySelector("#sub-"+i);
+      if(subEl){
+        var newSub=subEl.value;
+        if(newSub!==c.subtitle){
+          c.subtitle=newSub;
+          var lines=newSub.split("\n").map(function(x){return x.trim()}).filter(Boolean);
+          var dur=Math.max(0.1,c.end-c.start);
+          c.cues=lines.map(function(line,k){return{start:c.start+dur*k/Math.max(1,lines.length),end:c.start+dur*(k+1)/Math.max(1,lines.length),text:line}});
+        }
+      }
+      c.caption=card.querySelector("#cap-"+i).value;
+      var tagEl=card.querySelector("#tagsinput-"+i);
+      if(tagEl){
+        c.hashtags=parseHashtags(tagEl.value);
+        var chips=card.querySelector("#tags-"+i);
+        if(chips)chips.innerHTML=c.hashtags.map(function(t){return '<span>'+esc(t)+'</span>'}).join("");
+      }
+      var mulaiEl=card.querySelector("#mulai-"+i),selesaiEl=card.querySelector("#selesai-"+i);
+      if(mulaiEl&&selesaiEl){
+        var s=parseFloat(mulaiEl.value),e=parseFloat(selesaiEl.value);
+        if(isFinite(s)&&isFinite(e)&&e>s+0.5){c.start=Math.max(0,s);c.end=Math.min(state.duration,e);drawWave()}
+      }
+    };
+    card.addEventListener("input",sync);
+    card.addEventListener("change",function(){sync();renderClipsSoft(i)});
+    card.querySelectorAll("button[data-act]").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        sync();
+        var act=btn.getAttribute("data-act");
+        if(act==="play")playClip(i);
+        else if(act==="copytitle")copyText(c.title,"Judul klip "+(i+1)+" tersalin. Tempel saat upload.");
+        else if(act==="copy")copyText(copyCaptionText(c),"Caption + hashtag klip "+(i+1)+" tersalin. Tempel saat upload.");
+        else if(act==="downloadserver")downloadServerClip(i);
+        else if(act==="export")exportClip(i);
+        else if(act==="srt")downloadSrt(i);
+        else if(act==="regen"){
+          c._regen=(c._regen||0)+1;
+          var inside=state.segments.filter(function(sg){return sg.end>=c.start&&sg.start<=c.end});
+          if(inside.length&&c._regen%2===1){
+            var sg2=inside[c._regen%inside.length];
+            c.title=sg2.text.charAt(0).toUpperCase()+sg2.text.slice(1);
+            if(c.title.length>78)c.title=c.title.slice(0,75).replace(/\s+\S*$/,"")+"...";
+            c.caption=captionFromTranscript(c,c.title);
+          }else{
+            c.title=makeTitle(i+c._regen*3,c.end-c.start);
+            c.caption=makeCaption(c.title);
+          }
+          c.hashtags=[];
+          renderClips();
+        }
+      });
+    });
+    if(c.downloadUrl&&!c.server){var dl=card.querySelector("#dl-"+i);dl.href=c.downloadUrl;dl.className="dl show";dl.setAttribute("download",c.downloadName||("klipku-klip-"+(i+1)+".webm"))}
+  });
+}
+function renderClipsSoft(keep){
+  /* perbarui label waktu tanpa mengganggu ketikan */
+  var cards=grid.children;
+  state.clips.forEach(function(c,i){
+    if(!cards[i])return;
+    var t=cards[i].querySelector(".time");
+    if(t)t.innerHTML=fmt(c.start)+" - "+fmt(c.end)+" &middot; "+Math.round(c.end-c.start)+" detik";
+  });
+}
+function makeThumbs(){
+  var i=0;
+  function next(){
+    if(i>=state.clips.length)return;
+    var c=state.clips[i],idx=i;i++;
+    var done=false;
+    var onSeek=function(){
+      if(done)return;done=true;
+      try{
+        var cv=document.createElement("canvas");cv.width=480;cv.height=270;
+        var ctx=cv.getContext("2d");
+        var vw=thumbVideo.videoWidth,vh=thumbVideo.videoHeight;
+        var scale=Math.max(480/vw,270/vh),dw=vw*scale,dh=vh*scale;
+        ctx.drawImage(thumbVideo,(480-dw)/2,(270-dh)/2,dw,dh);
+        c.thumb=cv.toDataURL("image/jpeg",0.72);
+        var card=grid.children[idx];
+        if(card){var th=card.querySelector(".thumb");var img=document.createElement("img");img.alt="Cuplikan gambar klip "+(idx+1);img.src=c.thumb;th.insertBefore(img,th.firstChild)}
+      }catch(e){}
+      thumbVideo.removeEventListener("seeked",onSeek);next();
+    };
+    thumbVideo.addEventListener("seeked",onSeek);
+    try{thumbVideo.currentTime=Math.min(state.duration-0.1,c.start+0.6)}catch(e){onSeek()}
+    setTimeout(onSeek,2500);
+  }
+  if(thumbVideo.readyState>=1)next();
+  else thumbVideo.addEventListener("loadedmetadata",next,{once:true});
+}
+
+/* ---------- Pratinjau klip + subtitle ---------- */
+function subtitleLines(c){return c.subtitle.split("\n").map(function(s){return s.trim()}).filter(Boolean)}
+function currentSubLine(c,t){
+  if(c.cues&&c.cues.length){
+    for(var k=0;k<c.cues.length;k++)if(t>=c.cues[k].start&&t<=c.cues[k].end)return c.cues[k].text;
+    if(t<c.cues[0].start)return c.cues[0].text;
+    return c.cues[c.cues.length-1].text;
+  }
+  var lines=subtitleLines(c);if(!lines.length)return"";
+  var p=(t-c.start)/Math.max(0.1,c.end-c.start);
+  return lines[Math.min(lines.length-1,Math.max(0,Math.floor(p*lines.length)))];
+}
+function playClip(i){
+  var c=state.clips[i];if(!c)return;
+  state.active=i;state.playUntil=c.end;
+  subOverlay.className="suboverlay "+radio("gaya");
+  video.currentTime=c.start;
+  video.play();
+  renderActiveCard();drawWave();
+  $("studio").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function renderActiveCard(){
+  Array.prototype.forEach.call(grid.children,function(card,i){
+    card.classList.toggle("active",i===state.active);
+  });
+}
+video.addEventListener("timeupdate",function(){
+  $("timeNow").textContent=fmt(video.currentTime);
+  if(state.playUntil&&video.currentTime>=state.playUntil){video.pause();state.playUntil=null}
+  var c=state.clips[state.active];
+  if(c&&video.currentTime>=c.start&&video.currentTime<=c.end){
+    subOverlay.style.display="block";
+    subOverlay.className="suboverlay "+radio("gaya");
+    subOverlayText.textContent=currentSubLine(c,video.currentTime);
+  }else subOverlay.style.display="none";
+  if(state.clips.length)drawWave();
+});
+document.querySelectorAll('input[name="gaya"]').forEach(function(r){
+  r.addEventListener("change",function(){subOverlay.className="suboverlay "+radio("gaya")});
+});
+
+/* ---------- Salin & SRT ---------- */
+function copyText(text,msg){
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");toast(msg)}catch(e){toast("Gagal menyalin. Salin manual dari kolom caption.")}
+    ta.remove();
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(text).then(function(){toast(msg)},fallback);
+  else fallback();
+}
+function srtTime(s){
+  var ms=Math.round((s%1)*1000),sec=Math.floor(s)%60,m=Math.floor(s/60)%60,h=Math.floor(s/3600);
+  function p(n,l){n=String(n);while(n.length<(l||2))n="0"+n;return n}
+  return p(h)+":"+p(m)+":"+p(sec)+","+p(ms,3);
+}
+function downloadSrt(i){
+  var c=state.clips[i],lines=subtitleLines(c);
+  if(!lines.length){toast("Subtitle klip ini masih kosong.");return}
+  var out="";
+  if(c.cues&&c.cues.length){
+    c.cues.forEach(function(q,k){
+      out+=(k+1)+"\n"+srtTime(Math.max(0,q.start-c.start))+" --> "+srtTime(Math.max(0.1,q.end-c.start))+"\n"+q.text+"\n\n";
+    });
+  }else{
+    var dur=c.end-c.start,each=dur/lines.length;
+    lines.forEach(function(line,k){
+      out+=(k+1)+"\n"+srtTime(k*each)+" --> "+srtTime((k+1)*each)+"\n"+line+"\n\n";
+    });
+  }
+  var url=URL.createObjectURL(new Blob([out],{type:"text/plain;charset=utf-8"}));
+  var a=document.createElement("a");a.href=url;a.download="klipku-klip-"+(i+1)+"-subtitle.srt";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url)},4000);
+  toast("File subtitle klip "+(i+1)+" diunduh.");
+}
+
+/* ---------- Kuota Gratis & watermark ---------- */
+var KUOTA_GRATIS=3,isPro=false; /* Pro belum bisa dibeli, tidak ada kunci aktivasi */
+var kuotaMemori=null;
+function kuotaHariIni(){
+  var today=new Date().toISOString().slice(0,10);
+  try{
+    var raw=localStorage.getItem("klipku-kuota");
+    var data=raw?JSON.parse(raw):null;
+    if(!data||data.tanggal!==today)data={tanggal:today,jumlah:0};
+    return data;
+  }catch(e){
+    if(!kuotaMemori||kuotaMemori.tanggal!==today)kuotaMemori={tanggal:today,jumlah:0};
+    return kuotaMemori;
+  }
+}
+function sisaKuota(){return isPro?Infinity:Math.max(0,KUOTA_GRATIS-kuotaHariIni().jumlah)}
+function catatUnduhan(){
+  var data=kuotaHariIni();data.jumlah+=1;kuotaMemori=data;
+  try{localStorage.setItem("klipku-kuota",JSON.stringify(data))}catch(e){}
+  renderKuota();
+}
+function renderKuota(){
+  var html=isPro
+    ?"Paket <b>Pro</b>: unduh tanpa batas harian, tanpa watermark."
+    :"Gratis: sisa unduhan hari ini <b>"+sisaKuota()+" dari "+KUOTA_GRATIS+"</b> klip, ada watermark kecil KlipKu.";
+  ["kuotaLine","kuotaLineYt"].forEach(function(id){
+    var el=$(id);if(el)el.innerHTML=html;
+  });
+}
+
+/* ---------- Render & unduh klip ---------- */
+function outputSize(){
+  var f=radio("format");
+  if(f==="9:16")return{w:720,h:1280};
+  if(f==="1:1")return{w:960,h:960};
+  return{w:1280,h:720};
+}
+function pickMime(){
+  if(!window.MediaRecorder)return null;
+  var list=["video/mp4;codecs=avc1,mp4a.40.2","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/mp4","video/webm"];
+  for(var i=0;i<list.length;i++)if(MediaRecorder.isTypeSupported(list[i]))return list[i];
+  return "";
+}
+function wrapText(ctx,text,maxW){
+  var words=text.split(" "),lines=[],cur="";
+  words.forEach(function(w){
+    var test=cur?cur+" "+w:w;
+    if(ctx.measureText(test).width>maxW&&cur){lines.push(cur);cur=w}else cur=test;
+  });
+  if(cur)lines.push(cur);
+  return lines.slice(0,3);
+}
+function drawFrame(ctx,c,W,H){
+  var vw=video.videoWidth,vh=video.videoHeight;
+  ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
+  if(vw&&vh){
+    var scale=Math.max(W/vw,H/vh),dw=vw*scale,dh=vh*scale;
+    var target=cropTargetX();
+    state.cropX+=(target-state.cropX)*0.06; /* geser halus, tidak melompat */
+    var overflowX=Math.max(0,dw-W);
+    var dx=-overflowX*Math.max(0,Math.min(1,state.cropX));
+    /* bila wajah di dekat tepi, crop berhenti di tepi gambar, wajah tetap masuk sebisa mungkin */
+    ctx.drawImage(video,dx,(H-dh)/2,dw,dh);
+  }
+  var line=currentSubLine(c,video.currentTime);
+  if(line){
+    var gaya=radio("gaya");
+    var size=Math.round(W*0.062);
+    ctx.font="800 "+size+"px 'Plus Jakarta Sans',sans-serif";
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    var lines=wrapText(ctx,line,W*0.88),lh=size*1.28;
+    var y=H-H*0.13-(lines.length-1)*lh/2;
+    lines.forEach(function(ln,k){
+      var yy=y+k*lh;
+      if(gaya==="kotak"){
+        var w=ctx.measureText(ln).width;
+        ctx.fillStyle="rgba(0,0,0,.78)";
+        ctx.beginPath();
+        var rx=W/2-w/2-16,ry=yy-lh/2+2,rw=w+32,rh=lh-4,r=12;
+        ctx.moveTo(rx+r,ry);ctx.arcTo(rx+rw,ry,rx+rw,ry+rh,r);ctx.arcTo(rx+rw,ry+rh,rx,ry+rh,r);
+        ctx.arcTo(rx,ry+rh,rx,ry,r);ctx.arcTo(rx,ry,rx+rw,ry,r);ctx.closePath();ctx.fill();
+        ctx.fillStyle="#fff";ctx.fillText(ln,W/2,yy);
+      }else{
+        ctx.lineWidth=Math.max(4,size/9);ctx.strokeStyle="#000";ctx.lineJoin="round";
+        ctx.strokeText(ln,W/2,yy);
+        ctx.fillStyle=gaya==="kuning"?"#ffe600":"#ffffff";
+        ctx.fillText(ln,W/2,yy);
+      }
+    });
+  }
+  drawWatermark(ctx,W,H);
+}
+function drawWatermark(ctx,W,H){
+  if(isPro)return;
+  var size=Math.max(20,Math.round(W*0.034));
+  ctx.font="800 "+size+"px 'Plus Jakarta Sans',sans-serif";
+  var text="KlipKu",tw=ctx.measureText(text).width;
+  var padX=size*0.55,padY=size*0.34,x=W-tw-padX*2-18,y=18;
+  ctx.fillStyle="rgba(0,0,0,.55)";
+  ctx.beginPath();
+  var rw=tw+padX*2,rh=size+padY*2,r=rh/2;
+  ctx.moveTo(x+r,y);ctx.arcTo(x+rw,y,x+rw,y+rh,r);ctx.arcTo(x+rw,y+rh,x,y+rh,r);
+  ctx.arcTo(x,y+rh,x,y,r);ctx.arcTo(x,y,x+rw,y,r);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#f5b301";ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillText(text,x+rw/2,y+rh/2+1);
+}
+function exportClip(i){
+  var sc=state.clips[i];
+  if(sc&&sc.server)return downloadServerClip(i);
+  return new Promise(function(resolve){
+    var c=state.clips[i];
+    if(!c||state.exporting){resolve(false);return}
+    if(sisaKuota()<=0){
+      setStatus(statusPreview,"Kuota unduhan Gratis hari ini sudah habis (3 klip). Kuota kembali penuh besok. Paket Pro Rp29.000 per bulan tanpa watermark dan tanpa batas harian belum dibuka pembayarannya, jadi belum bisa dibeli dari halaman ini.","err");
+      $("harga").scrollIntoView({behavior:"smooth",block:"start"});
+      resolve(false);return;
+    }
+    var mime=pickMime();
+    if(mime===null){
+      setStatus(statusPreview,"Browser ini tidak mendukung render video. Buka halaman ini di Chrome Android atau Chrome desktop untuk mengunduh klip.","err");
+      resolve(false);return;
+    }
+    state.exporting=true;state.active=i;state.playUntil=null;state.cropX=cropTargetX();
+    $("btnUnduhSemua").disabled=true;btnPotong.disabled=true;
+    var size=outputSize(),W=size.w,H=size.h;
+    var canvas=document.createElement("canvas");canvas.width=W;canvas.height=H;
+    var ctx=canvas.getContext("2d");
+    var stream=canvas.captureStream(30);
+    var audioNote="";
+    try{
+      var vs=video.captureStream?video.captureStream():(video.mozCaptureStream?video.mozCaptureStream():null);
+      if(vs){vs.getAudioTracks().forEach(function(t){stream.addTrack(t)})}
+      else audioNote=" Browser ini tidak mengizinkan mengambil suara video, hasil klip mungkin tanpa suara.";
+    }catch(e){audioNote=" Suara tidak bisa diambil di browser ini, hasil klip mungkin tanpa suara."}
+    var chunks=[],rec;
+    try{rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:6000000}:undefined)}
+    catch(e){rec=new MediaRecorder(stream)}
+    rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+    var prog=$("prog-"+i);
+    if(prog){prog.className="progress show";prog.firstElementChild.style.width="0%"}
+    setStatus(statusPreview,"Merender klip "+(i+1)+" ("+Math.round(c.end-c.start)+" detik, format "+radio("format")+"). Video diputar sambil direkam, jangan tutup halaman ini."+audioNote);
+    var raf=null,finished=false;
+    function finish(){
+      if(finished)return;finished=true;
+      cancelAnimationFrame(raf);video.pause();stopFaceTracking();
+      try{if(rec.state!=="inactive")rec.stop()}catch(e){}
+    }
+    rec.onstop=function(){
+      var type=rec.mimeType||mime||"video/webm";
+      var ext=type.indexOf("mp4")>=0?"mp4":"webm";
+      var blob=new Blob(chunks,{type:type});
+      if(c.downloadUrl)URL.revokeObjectURL(c.downloadUrl);
+      c.downloadUrl=URL.createObjectURL(blob);
+      c.downloadName="klipku-klip-"+(i+1)+"-"+radio("format").replace(":","x")+"."+ext;
+      state.exporting=false;btnPotong.disabled=false;
+      catatUnduhan();
+      if(prog)prog.className="progress";
+      renderClips();
+      var dl=$("dl-"+i);
+      setStatus(statusPreview,"Klip "+(i+1)+" selesai dirender ("+fmtSize(blob.size)+", "+ext.toUpperCase()+", watermark KlipKu). Sisa kuota Gratis hari ini: "+sisaKuota()+" dari "+KUOTA_GRATIS+". Ketuk tombol hijau di kartu klip untuk menyimpannya, lalu salin caption-nya.","ok");
+      if(dl){dl.scrollIntoView({behavior:"smooth",block:"center"});dl.click()}
+      resolve(true);
+    };
+    function loop(){
+      drawFrame(ctx,c,W,H);
+      var pct=Math.min(100,Math.max(0,(video.currentTime-c.start)/(c.end-c.start)*100));
+      if(prog)prog.firstElementChild.style.width=pct+"%";
+      var sisa=Math.max(0,Math.ceil(c.end-video.currentTime));
+      if(sisa!==loop._sisa){loop._sisa=sisa;
+      setStatus(statusPreview,"Merender klip "+(i+1)+": "+Math.round(pct)+"%, sisa sekitar "+sisa+" detik (render berjalan secepat putaran video). Format hasil: "+exportFormatLabel()+". Jangan tutup halaman ini."+audioNote);}
+      if(video.currentTime>=c.end-0.05||video.ended){finish();return}
+      raf=requestAnimationFrame(loop);
+    }
+    video.pause();
+    startFaceTracking();
+    var started=false;
+    function begin(){
+      if(started)return;started=true;
+      video.removeEventListener("seeked",begin);
+      video.play().then(function(){
+        rec.start(250);loop();
+      }).catch(function(){
+        setStatus(statusPreview,"Video tidak bisa diputar untuk dirender. Ketuk tombol putar di pratinjau sekali, lalu coba unduh lagi.","err");
+        state.exporting=false;btnPotong.disabled=false;renderClips();resolve(false);
+      });
+    }
+    video.addEventListener("seeked",begin);
+    video.currentTime=c.start;
+    setTimeout(function(){
+      if(!started&&Math.abs(video.currentTime-c.start)<0.6)begin();
+    },2500);
+  });
+}
+$("btnUnduhSemua").addEventListener("click",function(){
+  var chain=Promise.resolve();
+  state.clips.forEach(function(c,i){
+    chain=chain.then(function(){return exportClip(i)});
+  });
+  chain.then(function(){toast("Semua klip selesai diunduh/dirender. Periksa folder unduhan kamu.")});
+});
+
+/* ---------- Subtitle otomatis dari suara ---------- */
+var recog=null,recogOn=false;
+$("btnSubtitleOtomatis").addEventListener("click",function(){
+  var btn=$("btnSubtitleOtomatis"),st=$("statusSubtitle");
+  if(recogOn&&recog){recog.stop();video.pause();return}
+  if(!state.file){setStatus(st,"Upload video dulu, baru subtitle otomatis bisa dibuat dari suaranya.","err");return}
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){setStatus(st,"Browser ini tidak punya pengenalan suara. Buka halaman ini di Chrome, atau tempel transkrip ucapan di kolom di atas, subtitle tiap klip tetap dibuat otomatis dari transkrip itu.","err");return}
+  recog=new SR();recog.lang="id-ID";recog.continuous=true;recog.interimResults=false;
+  var hasil=[];
+  recog.onresult=function(e){
+    for(var i=e.resultIndex;i<e.results.length;i++){
+      if(e.results[i].isFinal)hasil.push(e.results[i][0].transcript.trim());
+    }
+    $("transkrip").value=hasil.join(". ")+(hasil.length?".":"");
+    setStatus(st,"Mendengarkan... "+hasil.length+" kalimat tertulis. Video diputar dari awal, naikkan volume speaker dan jauhkan suara lain.");
+  };
+  recog.onerror=function(e){
+    var pesan="Pengenalan suara berhenti ("+e.error+"). ";
+    if(e.error==="not-allowed")pesan+="Izin mikrofon ditolak. Izinkan mikrofon untuk halaman ini di pengaturan browser, lalu coba lagi.";
+    else if(e.error==="no-speech")pesan+="Tidak ada ucapan yang tertangkap. Naikkan volume speaker, dekatkan HP ke sumber suara, lalu coba lagi.";
+    else pesan+="Coba lagi, atau tempel transkrip manual di kolom di atas.";
+    setStatus(st,pesan,"err");
+  };
+  recog.onend=function(){
+    recogOn=false;btn.textContent="Cadangan: Dengarkan Lewat Mikrofon";
+    if(hasil.length){
+      setStatus(st,"Selesai, "+hasil.length+" kalimat tertulis di kolom transkrip. Periksa dan perbaiki teksnya, lalu tekan Potong Otomatis supaya subtitle masuk ke tiap klip.","ok");
+      if(state.clips.length){
+        state.clips.forEach(function(c){var sub=subtitleFromTranscript(c);if(sub)c.subtitle=sub.join("\n")});
+        renderClips();
+      }
+    }
+  };
+  try{
+    recog.start();recogOn=true;
+    btn.textContent="Berhenti Mendengarkan";
+    setStatus(st,"Mendengarkan... izinkan mikrofon bila browser bertanya. Video diputar dari awal, naikkan volume speaker.");
+    video.currentTime=0;video.play();
+    video.onended=function(){if(recogOn&&recog)recog.stop()};
+  }catch(e){setStatus(st,"Pengenalan suara tidak bisa dimulai di browser ini. Tempel transkrip manual di kolom di atas.","err")}
+});
+
+/* ---------- Paket harga ---------- */
+document.querySelectorAll("[data-paket]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var note=$("payNote");
+    note.className="paynote show";
+    note.textContent="Paket Pro Rp29.000 per bulan (harga pengguna pertama, harga normal Rp49.000 menyusul) belum bisa dibeli dari halaman ini karena pembayaran online belum dibuka. Tidak ada checkout dan tidak ada kunci aktivasi di sini. Sementara ini paket Gratis bisa dipakai penuh: watermark kecil KlipKu di hasil klip dan maksimal 3 unduhan klip per hari. Pembayaran Pro akan dibuka di halaman ini sesudah jalur pembayarannya siap.";
+    note.scrollIntoView({behavior:"smooth",block:"center"});
+  });
+});
+
+function exportFormatLabel(){
+  var mime=pickMime();
+  if(mime===null)return"tidak didukung browser ini, pakai Chrome";
+  return mime.indexOf("mp4")>=0?"MP4":"WebM";
+}
+(function(){
+  var mime=pickMime();
+  $("fmtLine").innerHTML=mime===null
+    ?"Format file hasil unduhan di browser ini: <b>tidak didukung</b>. Buka halaman ini di Chrome Android atau Chrome desktop untuk mengunduh klip."
+    :"Hasil unduhan di browser ini: <b>"+exportFormatLabel()+"</b>. Render berjalan sambil video diputar.";
+})();
+renderKuota();
+drawWave();
+})();
+</script>
+</body>
+</html>
