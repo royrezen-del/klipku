@@ -1335,10 +1335,29 @@ class Handler(BaseHTTPRequestHandler):
                 remaining -= len(chunk)
 
 
-def main():
+_workers_started = False
+_workers_lock = threading.Lock()
+
+
+def ensure_workers():
+    """Jalankan antrean job sekali saja.
+
+    Platform yang mengimpor app.py sebagai modul (bukan menjalankan
+    `python app.py`) tidak pernah memanggil main(), jadi pekerja antrean
+    harus ikut hidup saat modul diimpor. Tanpa ini job macet di "queued".
+    """
+    global _workers_started
+    with _workers_lock:
+        if _workers_started:
+            return
+        _workers_started = True
     JOBS_DIR.mkdir(parents=True, exist_ok=True)
     threading.Thread(target=worker_loop, daemon=True).start()
     threading.Thread(target=cleanup_loop, daemon=True).start()
+
+
+def main():
+    ensure_workers()
     server = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
     print(f"klipku-backend jalan di port {PORT}", flush=True)
     server.serve_forever()
@@ -1346,3 +1365,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+else:
+    ensure_workers()
