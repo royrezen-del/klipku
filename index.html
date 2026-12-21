@@ -460,7 +460,7 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--accent)}
       <div class="feature">
         <span class="num">LANGKAH 2</span>
         <h3>Server menganalisis omongan dan merender klip</h3>
-        <p>Di alur langsung, server membaca caption YouTube video itu bila tersedia, menilai momen dari isi omongannya, lalu merender tiap klip jadi file MP4 dengan watermark KlipKu untuk paket Gratis. Bila caption YouTube tidak tersedia, subtitle klip tampil kosong apa adanya, tidak dikarang. Di alur upload file, transkripsi Whisper dan pemilihan momen berjalan di browser kamu.</p>
+        <p>Di alur langsung, server membaca caption YouTube video itu bila tersedia, menilai momen dari isi omongannya, lalu merender tiap klip jadi file MP4 tanpa watermark. Bila caption YouTube tidak tersedia, subtitle klip tampil kosong apa adanya, tidak dikarang. Di alur upload file, transkripsi Whisper dan pemilihan momen berjalan di browser kamu.</p>
       </div>
       <div class="feature">
         <span class="num">LANGKAH 3</span>
@@ -491,7 +491,7 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--accent)}
    <details class="fold">
     <summary>Harga</summary>
     <div>
-    <p class="lead">Gratis bisa dipakai sekarang. Pro menghilangkan watermark dan batas harian, pembayarannya belum dibuka.</p>
+    <p class="lead">Semua fitur KlipKu gratis. Tanpa watermark, tanpa batas unduhan harian, tanpa paket berbayar.</p>
     <div class="cols2">
       <div class="feature price-card">
         <h3>Gratis</h3>
@@ -501,21 +501,9 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--accent)}
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Potong otomatis sampai 8 klip per video, momen dipilih dari isi omongan</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Subtitle sinkron menempel di video + file .srt, judul, caption, dan hashtag</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Crop vertikal mengikuti wajah, atau posisi manual</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Batasnya: watermark kecil KlipKu di hasil klip, dan maksimal 3 klip diunduh per hari</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Tanpa watermark dan tanpa batas unduhan harian</li>
         </ul>
         <a class="btn primary" href="#studio">Pakai Gratis Sekarang</a>
-      </div>
-      <div class="feature price-card pop">
-        <span class="tag">Harga pengguna pertama &middot; pembayaran belum dibuka</span>
-        <h3>Pro</h3>
-        <p class="price">Rp29.000<small> / bulan</small></p>
-        <p style="color:var(--muted);margin:0;font-size:.93rem">Harga pengguna pertama. Harga normal Rp49.000 per bulan menyusul sesudah masa pengguna pertama selesai.</p>
-        <ul>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Semua fitur paket Gratis, termasuk transkripsi dan pelacak wajah penuh</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Tanpa watermark di hasil klip</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Unduh klip tanpa batas harian</li>
-        </ul>
-        <button class="btn" type="button" data-paket="Pro">Pilih Paket Pro</button>
       </div>
     </div>
     <div class="paynote" id="payNote" role="status"></div>
@@ -532,8 +520,7 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--accent)}
       <div>
         <p>Ada tiga jalan, dan perlakuannya beda. <b>Langsung Jadi Klip dari link YouTube (alur utama):</b> link yang kamu tempel dikirim ke server KlipKu, server mengunduh dan memproses videonya di server, menganalisis omongannya dari caption YouTube bila tersedia, merender klipnya, dan kamu hanya menerima file klip jadinya. Video penuh tidak turun ke perangkatmu. File sementara di server terhapus sesudah pekerjaan selesai. <b>Ambil Video Penuh:</b> server mengunduh videonya, video singgah sementara di server lalu terhapus, dan file penuhnya dikirim turun ke browser kamu untuk dipotong di perangkatmu. <b>Upload file:</b> video diproses seluruhnya di browser perangkat kamu, tidak dikirim dan tidak disimpan di server mana pun.</p>
         <p>Pernyataan izin yang kamu centang sebelum membuat klip dari link YouTube ikut dikirim ke server KlipKu sebagai syarat pemrosesan. Alamat server yang diatur pemilik di Pengaturan Pemilik tersimpan lokal di browser ini.</p>
-        <p>Kuota unduhan paket Gratis (maksimal 3 klip per hari) dihitung dan disimpan lokal di browser kamu, hanya berisi tanggal dan jumlah unduhan hari itu. Tidak dikirim ke mana pun.</p>
-        <p>KlipKu tidak meminta akun, nama, email, atau nomor telepon untuk memakai alat clip ini. Teks yang kamu ketik (topik, kata kunci, transkrip, subtitle, caption) juga hanya ada di halaman ini selama kamu memakainya.</p>
+                <p>KlipKu tidak meminta akun, nama, email, atau nomor telepon untuk memakai alat clip ini. Teks yang kamu ketik (topik, kata kunci, transkrip, subtitle, caption) juga hanya ada di halaman ini selama kamu memakainya.</p>
         <p>Transkripsi utama memakai model Whisper yang diunduh sekali dari CDN publik (jsDelivr dan Hugging Face) lalu disimpan cache browser. Model itu berjalan di perangkatmu: suara video dibaca dari file di perangkatmu dan tidak dikirim ke server untuk transkripsi. Deteksi wajah untuk crop juga berjalan di browser, model kecilnya diunduh dari CDN yang sama.</p>
         <p>Pengecualian lain: bila kamu menekan tombol cadangan Dengarkan Lewat Mikrofon, browser memakai layanan pengenalan ucapan bawaannya (di Chrome, layanan Google) dan suara yang ditangkap mikrofon dikirim ke layanan itu. Tombol itu hanya jalan bila kamu menekannya dan memberi izin mikrofon.</p>
         <p>Halaman ini memuat huruf Plus Jakarta Sans dan IBM Plex Mono dari Google Fonts, jadi browser kamu menghubungi server Google untuk mengambil file huruf tersebut. Tidak ada layanan pelacakan iklan di halaman ini.</p>
@@ -1353,7 +1340,7 @@ $("btnYt").addEventListener("click",function(){
     catch(e){file=blob;file.name=name}
     loadFile(file,{source:"youtube",topic:job.title||""});
     ytSetProgress(100);
-    ytStatus("Berhasil. Video"+(job.title?(" \""+job.title+"\""):"")+" ("+fmtSize(blob.size)+") sudah masuk alat potong yang sama seperti upload file. Atur durasi dan format di bawah, lalu tekan Potong Otomatis. Watermark dan kuota Gratis tetap berlaku seperti biasa.","ok");
+    ytStatus("Berhasil. Video"+(job.title?(" \""+job.title+"\""):"")+" ("+fmtSize(blob.size)+") sudah masuk alat potong yang sama seperti upload file. Atur durasi dan format di bawah, lalu tekan Potong Otomatis. Semua fitur gratis, tanpa watermark dan tanpa batas harian.","ok");
     toast("Video YouTube masuk. Tekan Potong Otomatis.");
     setTimeout(function(){ytSetProgress(null)},900);
   }).catch(function(err){
@@ -1372,7 +1359,7 @@ $("btnYt").addEventListener("click",function(){
    Kontrak backend:
    POST {API}/api/youtube/clips {url,rights,clip_seconds,max_clips,format} -> 202 {job_id,status}
    GET  {API}/api/clip-jobs/{job_id} -> {status,progress,stage,title,duration_seconds,clips[],error}
-   GET  {API}{file_url} -> MP4 klip hasil (watermark Gratis sudah dibakar server) */
+   GET  {API}{file_url} -> MP4 klip hasil (tanpa watermark) */
 function parseHashtags(text){
   var out=[],seen={};
   String(text||"").split(/[\s,]+/).forEach(function(t){
@@ -1446,7 +1433,7 @@ function downloadServerClip(i){
   if(!c||!c.server)return Promise.resolve(false);
   if(!c.fileUrl){ytStatus("Server tidak memberi alamat file untuk klip "+(i+1)+". Buat klip langsung lagi, atau upload file videonya.","err");return Promise.resolve(false)}
   if(!c.counted&&sisaKuota()<=0){
-    ytStatus("Kuota unduhan Gratis hari ini sudah habis (3 klip). Kuota kembali penuh besok. Paket Pro Rp29.000 per bulan tanpa watermark dan tanpa batas harian belum dibuka pembayarannya, jadi belum bisa dibeli dari halaman ini.","err");
+    ytStatus("Unduhan tidak bisa dilanjutkan. Coba lagi sebentar lagi.","err");
     $("harga").scrollIntoView({behavior:"smooth",block:"start"});
     return Promise.resolve(false);
   }
@@ -1486,13 +1473,13 @@ function downloadServerClip(i){
     c.downloaded=true;
     if(prog)prog.className="progress";
     renderClips();
-    ytStatus("Klip "+(i+1)+" terunduh ("+fmtSize(blob.size)+", MP4, watermark KlipKu). Sisa kuota unduhan Gratis hari ini: "+sisaKuota()+" dari "+KUOTA_GRATIS+". Unduh ulang klip yang sama tidak mengurangi kuota lagi. Jangan lupa salin caption+hashtag-nya dari kartu klip.","ok");
+    ytStatus("Klip "+(i+1)+" terunduh ("+fmtSize(blob.size)+", MP4, tanpa watermark). Jangan lupa salin caption+hashtag-nya dari kartu klip.","ok");
     toast("Klip "+(i+1)+" terunduh. Salin caption-nya ya.");
     return true;
   }).catch(function(err){
     if(prog)prog.className="progress";
-    if(err&&err.name==="AbortError")ytStatus("Unduhan klip "+(i+1)+" dibatalkan. Kuota tidak berkurang.","err");
-    else ytStatus("Unduh klip "+(i+1)+" gagal: "+String((err&&err.message)||err)+". Kuota tidak berkurang. Coba lagi sebentar lagi; bila file klip di server sudah terhapus, ketuk Buat Klip Langsung lagi.","err");
+    if(err&&err.name==="AbortError")ytStatus("Unduhan klip "+(i+1)+" dibatalkan.","err");
+    else ytStatus("Unduh klip "+(i+1)+" gagal: "+String((err&&err.message)||err)+". Coba lagi sebentar lagi; bila file klip di server sudah terhapus, ketuk Buat Klip Langsung lagi.","err");
     return false;
   });
 }
@@ -2058,7 +2045,7 @@ function downloadSrt(i){
 }
 
 /* ---------- Kuota Gratis & watermark ---------- */
-var KUOTA_GRATIS=3,isPro=false; /* Pro belum bisa dibeli, tidak ada kunci aktivasi */
+var KUOTA_GRATIS=Infinity,isPro=true; /* Keputusan pemilik 22 Des 2026: KlipKu gratis semua, tanpa Pro, tanpa watermark, tanpa kuota */
 var kuotaMemori=null;
 function kuotaHariIni(){
   var today=new Date().toISOString().slice(0,10);
@@ -2080,8 +2067,8 @@ function catatUnduhan(){
 }
 function renderKuota(){
   var html=isPro
-    ?"Paket <b>Pro</b>: unduh tanpa batas harian, tanpa watermark."
-    :"Gratis: sisa unduhan hari ini <b>"+sisaKuota()+" dari "+KUOTA_GRATIS+"</b> klip, ada watermark kecil KlipKu.";
+    ?"Gratis semua: unduh tanpa batas harian, tanpa watermark."
+    :"Gratis semua: unduh tanpa batas harian, tanpa watermark.";
   ["kuotaLine","kuotaLineYt"].forEach(function(id){
     var el=$(id);if(el)el.innerHTML=html;
   });
@@ -2170,7 +2157,7 @@ function exportClip(i){
     var c=state.clips[i];
     if(!c||state.exporting){resolve(false);return}
     if(sisaKuota()<=0){
-      setStatus(statusPreview,"Kuota unduhan Gratis hari ini sudah habis (3 klip). Kuota kembali penuh besok. Paket Pro Rp29.000 per bulan tanpa watermark dan tanpa batas harian belum dibuka pembayarannya, jadi belum bisa dibeli dari halaman ini.","err");
+      setStatus(statusPreview,"Unduhan tidak bisa dilanjutkan. Coba lagi sebentar lagi.","err");
       $("harga").scrollIntoView({behavior:"smooth",block:"start"});
       resolve(false);return;
     }
@@ -2216,7 +2203,7 @@ function exportClip(i){
       if(prog)prog.className="progress";
       renderClips();
       var dl=$("dl-"+i);
-      setStatus(statusPreview,"Klip "+(i+1)+" selesai dirender ("+fmtSize(blob.size)+", "+ext.toUpperCase()+", watermark KlipKu). Sisa kuota Gratis hari ini: "+sisaKuota()+" dari "+KUOTA_GRATIS+". Ketuk tombol hijau di kartu klip untuk menyimpannya, lalu salin caption-nya.","ok");
+      setStatus(statusPreview,"Klip "+(i+1)+" selesai dirender ("+fmtSize(blob.size)+", "+ext.toUpperCase()+", tanpa watermark). Ketuk tombol hijau di kartu klip untuk menyimpannya, lalu salin caption-nya.","ok");
       if(dl){dl.scrollIntoView({behavior:"smooth",block:"center"});dl.click()}
       resolve(true);
     };
@@ -2306,7 +2293,7 @@ document.querySelectorAll("[data-paket]").forEach(function(btn){
   btn.addEventListener("click",function(){
     var note=$("payNote");
     note.className="paynote show";
-    note.textContent="Paket Pro Rp29.000 per bulan (harga pengguna pertama, harga normal Rp49.000 menyusul) belum bisa dibeli dari halaman ini karena pembayaran online belum dibuka. Tidak ada checkout dan tidak ada kunci aktivasi di sini. Sementara ini paket Gratis bisa dipakai penuh: watermark kecil KlipKu di hasil klip dan maksimal 3 unduhan klip per hari. Pembayaran Pro akan dibuka di halaman ini sesudah jalur pembayarannya siap.";
+    note.textContent="KlipKu gratis semua, tanpa paket berbayar.";
     note.scrollIntoView({behavior:"smooth",block:"center"});
   });
 });
