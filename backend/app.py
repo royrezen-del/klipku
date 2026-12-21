@@ -998,13 +998,7 @@ def render_clip(job_dir, url, moment, index, fmt_name, has_captions):
     ]
     if ass_path:
         filters.append(f"ass='{ass_path}'")
-    font = find_font()
-    drawtext = ("drawtext=text='KlipKu':fontsize=" + str(max(20, int(height * 0.026)))
-                + ":fontcolor=white@0.9:box=1:boxcolor=black@0.35:boxborderw=8"
-                + ":x=w-tw-16:y=16")
-    if font:
-        drawtext += f":fontfile='{font}'"
-    filters.append(drawtext)
+    # Keputusan pemilik 22 Des 2026: gratis semua, tanpa watermark.
 
     output_path = job_dir / f"clip-{index}.mp4"
     command = [
