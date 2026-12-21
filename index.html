@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="KlipKu: tempel link YouTube, langsung jadi klip pendek tanpa mengunduh video penuh ke HP. Judul, caption, hashtag, dan subtitle tiap klip terisi otomatis, siap unduh untuk YouTube Shorts, TikTok, dan Instagram Reels. Bisa juga upload file dan memotongnya di browser.">
+<meta name="description" content="KlipKu gratis: upload file video, potong otomatis jadi klip pendek di browser. Subtitle, judul, caption, dan hashtag tiap klip terisi otomatis, siap unduh untuk YouTube Shorts, TikTok, dan Instagram Reels, tanpa watermark.">
 <meta property="og:title" content="KlipKu — Clip Video Otomatis dengan Subtitle dan Caption">
 <meta property="og:description" content="Upload video, KlipKu mencari momen terbaiknya, memberi subtitle, judul, dan caption di tiap klip. Siap unduh untuk Shorts, TikTok, dan Reels.">
 <meta property="og:type" content="website">
@@ -439,7 +439,7 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--accent)}
       <button class="btn" id="btnUnduhSemua" type="button" disabled>Unduh Semua Klip</button>
     </div>
     <div class="emptybox" id="hasilKosong">
-<b>Belum ada klip</b>Tempel link di atas, lalu ketuk Buat Klip Langsung.
+<b>Belum ada klip</b>Upload file video di atas, lalu potong otomatis.
     </div>
     <div class="grid" id="grid"></div>
   </div>
@@ -450,17 +450,17 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--accent)}
    <details class="fold">
     <summary>Cara Kerja</summary>
     <div>
-    <p class="lead">Link YouTube diproses server KlipKu. Upload file diproses di browser kamu.</p>
+    <p class="lead">Upload file video adalah alur utama dan diproses di browser kamu. Tempel link YouTube masih percobaan dan saat ini sering ditolak YouTube dari server.</p>
     <div class="cols3">
       <div class="feature">
         <span class="num">LANGKAH 1</span>
-        <h3>Tempel link YouTube, langsung jadi klip</h3>
-        <p>Podcast, ceramah, tutorial, vlog, sampai video jualan. Centang pernyataan izinnya, pilih durasi, jumlah, dan format klip, lalu ketuk Buat Klip Langsung. Server mengambil videonya (maksimal 30 menit / 200 MB), memprosesnya di server, dan kamu hanya menerima klip jadinya. Tidak ada unduhan video penuh ke HP dan tidak ada tombol potong kedua.</p>
+        <h3>Upload file video kamu</h3>
+        <p>Podcast, ceramah, tutorial, vlog, sampai video jualan. Ketuk Upload File Video, pilih video milikmu atau yang kamu punya izin memotongnya, lalu atur durasi, jumlah, dan format klip. Video diproses di browser perangkatmu, tidak diunggah ke server KlipKu.</p>
       </div>
       <div class="feature">
         <span class="num">LANGKAH 2</span>
-        <h3>Server menganalisis omongan dan merender klip</h3>
-        <p>Di alur langsung, server membaca caption YouTube video itu bila tersedia, menilai momen dari isi omongannya, lalu merender tiap klip jadi file MP4 tanpa watermark. Bila caption YouTube tidak tersedia, subtitle klip tampil kosong apa adanya, tidak dikarang. Di alur upload file, transkripsi Whisper dan pemilihan momen berjalan di browser kamu.</p>
+        <h3>Browser menganalisis omongan dan memilih momen</h3>
+        <p>Transkripsi Whisper dan pemilihan momen berjalan di browser kamu. Momen dinilai dari isi omongan, energi suara, dan perubahan adegan, lalu tiap klip diberi skor dan alasan. Hasil unduhan tanpa watermark.</p>
       </div>
       <div class="feature">
         <span class="num">LANGKAH 3</span>
@@ -472,11 +472,11 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--accent)}
     <div class="cols3">
       <div class="feature">
         <h3>Crop vertikal mengikuti wajah</h3>
-        <p>Hasil klip bisa 9:16 vertikal, 16:9 lebar, atau 1:1 kotak, di kedua alur. Khusus alur upload file dan ambil video penuh, crop digeser mengikuti wajah pembicara yang terdeteksi di browser, dengan posisi manual kiri, tengah, kanan, atau geser sebagai cadangan.</p>
+        <p>Hasil klip bisa 9:16 vertikal, 16:9 lebar, atau 1:1 kotak. Di alur upload file, crop digeser mengikuti wajah pembicara yang terdeteksi di browser, dengan posisi manual kiri, tengah, kanan, atau geser sebagai cadangan.</p>
       </div>
       <div class="feature">
         <h3>Geser awal dan akhir klip</h3>
-        <p>Di alur upload file dan ambil video penuh, detik mulai dan selesai tiap klip bisa digeser di kartunya sebelum dirender. Di alur langsung, klip sudah dirender server, jadi yang bisa diubah adalah judul, caption, hashtag, dan teks subtitlenya.</p>
+        <p>Detik mulai dan selesai tiap klip bisa digeser di kartunya sebelum dirender, dan judul, caption, hashtag, serta teks subtitle bisa diubah.</p>
       </div>
       <div class="feature">
         <h3>File subtitle terpisah</h3>
@@ -497,7 +497,7 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--accent)}
         <h3>Gratis</h3>
         <p class="price">Rp0</p>
         <ul>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Langsung jadi klip dari link YouTube sesudah server disambungkan (maksimal 30 menit) tanpa mengunduh video penuh, judul, caption, dan hashtag terisi otomatis; atau upload file dengan transkripsi Whisper pilihan Indonesia, Inggris, atau otomatis</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Upload file video dan potong otomatis di browser, dengan transkripsi Whisper pilihan Indonesia, Inggris, atau otomatis; judul, caption, dan hashtag terisi otomatis</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Potong otomatis sampai 8 klip per video, momen dipilih dari isi omongan</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Subtitle sinkron menempel di video + file .srt, judul, caption, dan hashtag</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Crop vertikal mengikuti wajah, atau posisi manual</li>
@@ -518,8 +518,8 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--accent)}
     <details>
       <summary>Kebijakan Privasi</summary>
       <div>
-        <p>Ada tiga jalan, dan perlakuannya beda. <b>Langsung Jadi Klip dari link YouTube (alur utama):</b> link yang kamu tempel dikirim ke server KlipKu, server mengunduh dan memproses videonya di server, menganalisis omongannya dari caption YouTube bila tersedia, merender klipnya, dan kamu hanya menerima file klip jadinya. Video penuh tidak turun ke perangkatmu. File sementara di server terhapus sesudah pekerjaan selesai. <b>Ambil Video Penuh:</b> server mengunduh videonya, video singgah sementara di server lalu terhapus, dan file penuhnya dikirim turun ke browser kamu untuk dipotong di perangkatmu. <b>Upload file:</b> video diproses seluruhnya di browser perangkat kamu, tidak dikirim dan tidak disimpan di server mana pun.</p>
-        <p>Pernyataan izin yang kamu centang sebelum membuat klip dari link YouTube ikut dikirim ke server KlipKu sebagai syarat pemrosesan. Alamat server yang diatur pemilik di Pengaturan Pemilik tersimpan lokal di browser ini.</p>
+        <p><b>Upload file (alur utama):</b> video diproses seluruhnya di browser perangkat kamu, tidak dikirim dan tidak disimpan di server mana pun. <b>Percobaan link YouTube:</b> bila kamu menekan tombol link, alamat video dan pernyataan izinmu dikirim ke server KlipKu untuk dicoba diproses; saat ini YouTube sering menolak permintaan server itu, jadi cara yang jalan adalah upload file.</p>
+        <p>Alamat server yang diatur pemilik di Pengaturan Pemilik tersimpan lokal di browser ini.</p>
                 <p>KlipKu tidak meminta akun, nama, email, atau nomor telepon untuk memakai alat clip ini. Teks yang kamu ketik (topik, kata kunci, transkrip, subtitle, caption) juga hanya ada di halaman ini selama kamu memakainya.</p>
         <p>Transkripsi utama memakai model Whisper yang diunduh sekali dari CDN publik (jsDelivr dan Hugging Face) lalu disimpan cache browser. Model itu berjalan di perangkatmu: suara video dibaca dari file di perangkatmu dan tidak dikirim ke server untuk transkripsi. Deteksi wajah untuk crop juga berjalan di browser, model kecilnya diunduh dari CDN yang sama.</p>
         <p>Pengecualian lain: bila kamu menekan tombol cadangan Dengarkan Lewat Mikrofon, browser memakai layanan pengenalan ucapan bawaannya (di Chrome, layanan Google) dan suara yang ditangkap mikrofon dikirim ke layanan itu. Tombol itu hanya jalan bila kamu menekannya dan memberi izin mikrofon.</p>
@@ -529,7 +529,7 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--accent)}
     <details>
       <summary>Syarat Layanan</summary>
       <div>
-        <p>Kamu bertanggung jawab atas video yang kamu potong. Gunakan hanya video milikmu sendiri atau video yang kamu punya izin untuk mengedit dan mengunggahnya ulang. Membuat klip dari link YouTube mewajibkan centang pernyataan izin itu, dan server membatasi video maksimal 30 menit / 200 MB.</p>
+        <p>Kamu bertanggung jawab atas video yang kamu potong. Gunakan hanya video milikmu sendiri atau video yang kamu punya izin untuk mengedit dan mengunggahnya ulang. Percobaan membuat klip dari link YouTube mewajibkan centang pernyataan izin itu.</p>
         <p>Hasil klip, subtitle, judul, dan caption adalah bahan bantu. Periksa lagi isi dan ketepatan teksnya sebelum diupload ke platform mana pun, termasuk kesesuaiannya dengan aturan platform tersebut.</p>
         <p>KlipKu disediakan apa adanya. Hasil potongan mengikuti kemampuan browser dan perangkat kamu, termasuk format video yang didukung dan kecepatan render saat mengunduh klip.</p>
       </div>
@@ -537,10 +537,10 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--accent)}
     <details>
       <summary>Pertanyaan yang sering muncul</summary>
       <div>
-        <p><b>Kenapa unduh klip butuh waktu selama durasi klip?</b> Itu hanya di alur upload file dan ambil video penuh, karena klip dirender di browser sambil videonya diputar. Di alur langsung dari link YouTube, server yang merender, kamu tinggal menunggu statusnya selesai lalu mengunduh file klip jadinya.</p>
-        <p><b>Format hasil unduhannya apa?</b> Klip dari alur langsung YouTube hasilnya MP4 dari server. Klip dari alur browser mengikuti browser kamu, umumnya WebM di Chrome dan Android, MP4 di Safari. Semuanya bisa diupload ke YouTube Shorts, TikTok, dan Instagram Reels.</p>
+        <p><b>Kenapa unduh klip butuh waktu selama durasi klip?</b> Karena klip dirender di browser sambil videonya diputar.</p>
+        <p><b>Format hasil unduhannya apa?</b> Hasilnya mengikuti browser kamu, umumnya WebM di Chrome dan Android, MP4 di Safari. Semuanya bisa diupload ke YouTube Shorts, TikTok, dan Instagram Reels.</p>
         <p><b>Seberapa akurat transkripsinya?</b> Model Cepat (Whisper tiny) ringan untuk HP tetapi bisa salah dengar nama, istilah, dan ucapan cepat. Model Lebih akurat (Whisper base) lebih baik tetapi unduhannya lebih besar dan prosesnya lebih lama. Periksa transkrip dan subtitle sebelum upload, semuanya bisa diubah. Bila perangkatmu tidak kuat, tempel transkrip manual atau pakai tombol cadangan mikrofon.</p>
-        <p><b>Bisa tempel link YouTube saja, tanpa download dulu?</b> Bisa, itu alur utamanya, sesudah server KlipKu dipasang pemiliknya. Tempel link-nya, centang pernyataan izin, pilih durasi, jumlah, dan format klip, lalu ketuk Buat Klip Langsung. Server memproses videonya (maksimal 30 menit / 200 MB) dan kartu klipnya langsung tampil dengan judul, caption, dan hashtag terisi otomatis. Kamu tidak mengunduh video penuh ke HP. Server gratis bisa tidur saat lama tidak dipakai, jadi pekerjaan pertama bisa menunggu sekitar 1 menit sampai server bangun. Bila caption YouTube video itu tidak tersedia, subtitle klip tampil kosong apa adanya. Video privat, video yang diblokir YouTube, dan siaran live tidak bisa diproses dari link; untuk itu unduh video milikmu dari YouTube Studio lalu upload file-nya di sini.</p>
+        <p><b>Bisa tempel link YouTube saja, tanpa download dulu?</b> Belum bisa diandalkan. YouTube saat ini menolak permintaan dari server KlipKu, jadi tombol link hanya percobaan. Cara yang jalan: unduh video milikmu dari YouTube Studio, lalu upload file-nya di sini.</p>
         <p><b>Video saya tidak bisa dibuka, kenapa?</b> Biasanya format atau codec videonya tidak didukung browser. Coba ubah dulu ke MP4 (H.264) lewat aplikasi galeri atau editor di HP kamu, lalu upload lagi.</p>
       </div>
     </details>
@@ -557,7 +557,7 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--accent)}
               <button class="btn ghost" id="btnApiClear" type="button">Hapus</button>
             </div>
             <div class="status" id="apiStatus" role="status" aria-live="polite"></div>
-            <p class="hint">Khusus pemilik KlipKu. Pengguna biasa tidak perlu membuka bagian ini: link YouTube ditempel di kolom Link YouTube di atas, bukan di sini. Alamat server adalah alamat layanan KlipKu sendiri, contoh https://klipku-backend.onrender.com. Kosongkan saja bila server belum dipasang, alamatnya terisi otomatis sesudah server dipasang.</p>
+            <p class="hint">Khusus pemilik KlipKu. Pengguna biasa tidak perlu membuka bagian ini; alur utama KlipKu adalah upload file video.</p>
           </div>
         </details>
   </div>
@@ -1243,7 +1243,7 @@ function ytSetBusy(busy,mode){
   $("ytLink").disabled=busy;
   $("ytRights").disabled=busy;
   $("btnYtCancel").className="btn ghost"+(busy?" show":"");
-  $("btnYtClips").textContent=(busy&&state.ytMode==="clips")?"Membuat Klip Langsung...":"Buat Klip Langsung";
+  $("btnYtClips").textContent=(busy&&state.ytMode==="clips")?"Mencoba dari Link YouTube...":"Coba dari Link YouTube";
   $("btnYt").textContent=(busy&&state.ytMode==="full")?"Mengambil video penuh...":"Ambil video penuh ke alat potong";
   refreshYtButton();
 }
@@ -1479,7 +1479,7 @@ function downloadServerClip(i){
   }).catch(function(err){
     if(prog)prog.className="progress";
     if(err&&err.name==="AbortError")ytStatus("Unduhan klip "+(i+1)+" dibatalkan.","err");
-    else ytStatus("Unduh klip "+(i+1)+" gagal: "+String((err&&err.message)||err)+". Coba lagi sebentar lagi; bila file klip di server sudah terhapus, ketuk Buat Klip Langsung lagi.","err");
+    else ytStatus("Unduh klip "+(i+1)+" gagal: "+String((err&&err.message)||err)+". Coba lagi sebentar lagi; bila file klip di server sudah terhapus, coba lagi atau upload file videonya.","err");
     return false;
   });
 }
