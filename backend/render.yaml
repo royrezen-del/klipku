@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: klipku-backend
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: KLIPKU_SECRET
+        sync: false
