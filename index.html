@@ -1037,11 +1037,11 @@ function captionFromTranscript(c,title){
 }
 
 /* ---------- Link YouTube lewat server pengambil ----------
-   Pemilik KlipKu: alamat server Render bisa ditulis permanen di API_BASE
+   Pemilik KlipKu: alamat server bisa ditulis permanen di API_BASE
    di bawah ini (contoh "https://klipku-server.onrender.com"), atau ditempel
    sekali lewat Pengaturan Pemilik di bawah halaman, tersimpan di browser ini
    dan menimpa API_BASE. Kosong = fitur link belum disambungkan. */
-var API_BASE="";
+var API_BASE="https://klipku-backend-production.up.railway.app";
 var API_STORAGE_KEY="klipku-api-base";
 var YT_MSG="Itu alamat YouTube, bukan alamat server KlipKu. Kosongkan saja, alamat server akan terisi otomatis sesudah server dipasang.";
 function isYoutubeHost(host){
