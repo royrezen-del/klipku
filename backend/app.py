@@ -26,6 +26,7 @@ import hmac
 import json
 import math
 import os
+import pathlib
 import queue
 import re
 import secrets
@@ -216,9 +217,21 @@ def friendly_error(raw):
     return "Video tidak bisa diambil dari YouTube. Periksa link-nya, atau upload file-nya langsung ke KlipKu."
 
 
+# Server sewaan (IP datacenter) sering kena pemeriksaan bot YouTube.
+# Provider PO token lokal (bgutil, jalan di 127.0.0.1:4416 di dalam
+# kontainer yang sama) membuat permintaan yt-dlp tampak sah tanpa
+# memakai cookies akun siapa pun. Bila provider tidak ada (mis. jalan
+# lokal), yt-dlp tetap mencoba tanpa token.
+YTDLP_EXTRA_ARGS = [
+    "--js-runtimes", "node",
+    "--extractor-args",
+    "youtubepot-bgutilhttp:base_url=http://127.0.0.1:4416",
+]
+
+
 def run_ytdlp(args, timeout):
     return subprocess.run(
-        [sys.executable, "-m", "yt_dlp", *args],
+        [sys.executable, "-m", "yt_dlp", *YTDLP_EXTRA_ARGS, *args],
         capture_output=True, text=True, timeout=timeout,
     )
 
@@ -241,7 +254,7 @@ def download_video(job_id, url, output_path):
     # dan H.264 didahulukan supaya file pasti terbaca browser HP Android.
     fmt = "bv*[ext=mp4]+ba[ext=m4a]/bv*+ba/b"
     command = [
-        sys.executable, "-m", "yt_dlp",
+        sys.executable, "-m", "yt_dlp", *YTDLP_EXTRA_ARGS,
         "--no-playlist", "--no-warnings", "--newline",
         "-f", fmt,
         "-S", "res:720,vcodec:h264",
@@ -1339,6 +1352,29 @@ _workers_started = False
 _workers_lock = threading.Lock()
 
 
+def start_pot_provider():
+    """Jalankan provider PO token bgutil lokal bila tersedia di kontainer.
+
+    Hanya mendengarkan 127.0.0.1, tidak terbuka ke internet. Kegagalan
+    di sini tidak menghentikan server; yt-dlp tetap jalan tanpa token.
+    """
+    provider = pathlib.Path("/opt/bgutil-provider/build/main.js")
+    if not provider.exists():
+        return
+    try:
+        subprocess.Popen(
+            ["node", str(provider), "--host", "127.0.0.1",
+             "--port", "4416"],
+            cwd=str(provider.parent.parent),
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        print("provider PO token lokal jalan di 127.0.0.1:4416",
+              flush=True)
+    except Exception:
+        print("provider PO token gagal jalan; lanjut tanpa token",
+              flush=True)
+
+
 def ensure_workers():
     """Jalankan antrean job sekali saja.
 
@@ -1352,6 +1388,7 @@ def ensure_workers():
             return
         _workers_started = True
     JOBS_DIR.mkdir(parents=True, exist_ok=True)
+    start_pot_provider()
     threading.Thread(target=worker_loop, daemon=True).start()
     threading.Thread(target=cleanup_loop, daemon=True).start()
 
