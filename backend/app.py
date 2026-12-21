@@ -227,7 +227,7 @@ YTDLP_EXTRA_ARGS = [
     "--extractor-args",
     "youtubepot-bgutilhttp:base_url=http://127.0.0.1:4416",
     "--extractor-args",
-    "youtube:player_client=web,mweb,tv,android_vr",
+    "youtube:player_client=android_vr,tv_downgraded,web",
 ]
 
 
