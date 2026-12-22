@@ -237,6 +237,20 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--accent)}
 .ytbox .ytcheck input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--accent)}
 .ytbox .ytcheck span{flex:1;min-width:0}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast,.progress i{transition:none}}
+/* Tampilan simpel permintaan pemilik 22 Des 2026 */
+nav{display:none!important}
+#harga{display:none!important}
+.ytbox label[for=ytLink],.ytrow,.ytcheck,#btnYtClips,#btnYt,#btnYtCancel{display:none!important}
+.hero{padding:18px 0 6px!important}
+.hero h1{font-size:2rem!important}
+/* Langsung upload, langsung generate */
+.ytbox .field,#kuotaLineYt{display:none!important}
+#uploadBox>summary{display:none!important}
+.hero p{display:none!important}
+/* Rombak total simpel: hanya upload + hasil */
+.studio .panel{display:none!important}
+#cara-kerja,#syarat,#serverBox,footer{display:none!important}
+.hero h1{font-size:1.6rem!important;text-align:center}
 </style>
 </head>
 <body>
@@ -314,7 +328,7 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--accent)}
         <p class="ytnote" id="ytNote" role="status"></p>
       </div>
     </div>
-    <details class="upload-fold" id="uploadBox">
+    <details class="upload-fold" id="uploadBox" open>
       <summary>Alat potong upload file</summary>
       <div class="upload-inner">
 
