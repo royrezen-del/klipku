@@ -251,6 +251,27 @@ nav{display:none!important}
 .studio .panel{display:none!important}
 #cara-kerja,#syarat,#serverBox,footer{display:none!important}
 .hero h1{font-size:1.6rem!important;text-align:center}
+/* Simpel beneran 22 Des sore: hanya upload, status, hasil. Semua pengaturan pakai bawaan dan disembunyikan. */
+.upload-inner>*{display:none!important}
+.upload-inner>.drop,.upload-inner>#fileInfo,.upload-inner>#progressMain,.upload-inner>#statusMain{display:block!important}
+.upload-inner>#fileInfo{display:none!important}
+.upload-inner>#fileInfo.show{display:block!important}
+.upload-inner>#progressMain{display:none!important}
+.upload-inner>#progressMain.show{display:block!important}
+.upload-inner>#statusMain{display:none!important}
+.upload-inner>#statusMain.show{display:block!important}
+.preview-wrap{display:none!important}
+.drop{padding:44px 20px!important}
+#hasilSub,#hasilKosong{display:none!important}
+.results{margin-top:18px!important}
+header .bar{justify-content:center!important}
+/* Durasi jumlah format tampil lagi */
+.studio .panel{display:block!important}
+.ytbox .field{display:flex!important}
+/* Transkrip dan pengaturan lain hilang dari tampilan */
+.upload-inner>*:not(.drop):not(#fileInfo):not(#progressMain):not(#statusMain):not(.previewbox){display:none!important}
+/* Judul dan deskripsi halaman hilang */
+.hero,#hasilSub{display:none!important}
 </style>
 </head>
 <body>
@@ -642,10 +663,9 @@ function loadFile(f,opts){
     info.innerHTML="<b>"+esc(f.name)+"</b><span>Durasi "+fmt(state.duration)+" &middot; "+video.videoWidth+"x"+video.videoHeight+" &middot; "+fmtSize(f.size)+"</span>";
     $("timeTotal").textContent=fmt(state.duration);
     btnPotong.disabled=false;
-    setStatus(statusMain,opts.source==="youtube"
-      ?"Video dari YouTube sudah masuk alat potong. Atur durasi dan format klip, lalu tekan Potong Otomatis."
-      :"Video siap. Atur durasi dan format klip, lalu tekan Potong Otomatis.","ok");
+    setStatus(statusMain,"Video masuk. Langsung dibuatkan klipnya, tunggu sebentar...","ok");
     if(opts.topic&&!$("topik").value)$("topik").value=opts.topic;
+    btnPotong.click();
     if(!$("topik").value)$("topik").placeholder="Contoh topik untuk: "+cleanName(f.name);
   };
   video.onerror=function(){
